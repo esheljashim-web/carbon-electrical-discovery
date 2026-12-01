@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Carbon Electrical — പ്രോജക്ട് പ്ലാനിംഗ് ചോദ്യാവലി (ഹാരിസ് &amp; സുൽഫി)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #12294a;
+      --navy-dark: #0a192f;
+      --navy-tint: rgba(18, 41, 74, 0.045);
+      --navy-border: rgba(18, 41, 74, 0.13);
+      --gold: #c39a5b;
+      --gold-tint: rgba(195, 154, 91, 0.13);
+      --gold-light: #e5d2b0;
+      --bronze: #8a6620;
+      --bg: #f8f7f2;
+      --card: #ffffff;
+      --text: #12294a;
+      --muted: #4f6174;
+      --subtle: #5c6d80;
+      --border: #e6e2d8;
+      --success: #1e7e4e;
+      --success-bg: rgba(30, 126, 78, 0.09);
+      --warn: #8a5a00;
+      --warn-bg: #fff8e6;
+      --warn-border: #f2d184;
+      --serif: 'Playfair Display', 'Noto Sans Malayalam', Georgia, serif;
+      --sans: 'Noto Sans Malayalam', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --r-full: 9999px;
+      --shadow-card: 0 4px 14px rgba(18, 41, 74, 0.045), 0 1px 3px rgba(18, 41, 74, 0.025);
+      --shadow-hover: 0 8px 22px rgba(18, 41, 74, 0.08), 0 2px 6px rgba(18, 41, 74, 0.03);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { display: flex; flex-direction: column; overflow-x: hidden; padding-bottom: 112px; }
+    .banner {
+      display: none;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-bottom: 1px solid var(--warn-border);
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .prog-track { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(195, 154, 91, 0.22); z-index: 200; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--bronze)); transition: width 0.35s var(--ease); }
+    header.site-header { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 20px 10px; display: flex; flex-direction: column; gap: 10px; }
+    .h-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .mark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+      padding: 6px 10px; border-radius: 10px; background: var(--navy); color: #fff;
+      font-weight: 700; font-size: 0.92rem; letter-spacing: 0.04em; border: 1px solid var(--gold);
+    }
+    .brand-name { font-family: var(--serif); font-size: 0.96rem; font-weight: 700; color: var(--navy); line-height: 1.15; }
+    .brand-sub { font-size: 0.66rem; font-weight: 700; color: var(--bronze); letter-spacing: 0.08em; }
+    .h-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .client-pill {
+      display: inline-flex; align-items: center; padding: 4px 11px;
+      background: var(--navy-tint); border: 1px solid var(--navy-border);
+      border-radius: var(--r-full); font-size: 0.74rem; font-weight: 600; color: var(--navy);
+    }
+    .save-ind {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+      background: #fff; border: 1px solid var(--border); border-radius: var(--r-full);
+      font-size: 0.74rem; font-weight: 600; color: var(--muted); transition: all 0.25s ease;
+    }
+    .save-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .save-ind.synced { color: var(--success); border-color: rgba(30, 126, 78, 0.25); background: var(--success-bg); }
+    .save-ind.synced .save-dot { background: var(--success); }
+    .save-ind.syncing .save-dot { animation: pulse 1s infinite alternate; }
+    .save-ind.pending { color: var(--warn); border-color: var(--warn-border); background: var(--warn-bg); }
+    .save-ind.pending .save-dot { background: var(--warn); }
+    @keyframes pulse { 0% { opacity: 0.35; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.15); } }
+    .prog-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .prog-label { font-size: 0.78rem; font-weight: 700; color: var(--bronze); }
+    .session-tag { font-size: 0.72rem; color: var(--subtle); font-weight: 500; }
+    main { width: 100%; max-width: 760px; margin: 0 auto; padding: 6px 20px 24px; flex: 1; }
+    .recovery-banner {
+      display: none; align-items: center; gap: 8px; background: var(--success-bg);
+      border: 1px solid rgba(30, 126, 78, 0.25); border-radius: var(--r-md);
+      padding: 10px 14px; margin-bottom: 14px; font-size: 0.84rem; font-weight: 600; color: var(--success);
+    }
+    .recovery-banner.show { display: flex; }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.22s var(--ease); }
+    @keyframes fadeIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px 22px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+    .scope-pill {
+      display: inline-flex; align-items: center; gap: 5px; background: var(--success-bg);
+      border: 1px solid rgba(30, 126, 78, 0.22); border-radius: var(--r-full);
+      padding: 4px 11px; font-size: 0.74rem; font-weight: 700; color: var(--success); margin-bottom: 12px;
+    }
+    .intro-title { font-size: 1.42rem; font-weight: 700; color: var(--navy); line-height: 1.38; margin-bottom: 10px; }
+    .intro-desc { font-size: 0.94rem; color: var(--muted); margin-bottom: 16px; line-height: 1.72; }
+    .intro-meta {
+      display: flex; gap: 10px 18px; flex-wrap: wrap; margin-bottom: 20px;
+      padding: 12px 14px; background: var(--bg); border-radius: var(--r-md); border: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .intro-meta strong { color: var(--navy); }
+    .field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .name-input {
+      width: 100%; min-height: 46px; padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: var(--r-md); font-family: var(--sans); font-size: 0.95rem;
+      color: var(--text); background: var(--bg); outline: none;
+    }
+    .name-input:focus { border-color: var(--gold); background: #fff; }
+    .q-head-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .q-num { font-size: 0.78rem; font-weight: 700; color: var(--bronze); }
+    .q-rule { font-size: 0.74rem; font-weight: 600; color: var(--navy); background: var(--navy-tint); border: 1px solid var(--navy-border); border-radius: var(--r-full); padding: 3px 10px; }
+    .q-title { font-size: 1.24rem; font-weight: 700; color: var(--navy); line-height: 1.45; margin-bottom: 12px; }
+    .q-stats { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-stat { background: var(--navy-tint); border: 1px solid var(--navy-border); border-radius: var(--r-full); padding: 3px 10px; font-size: 0.74rem; font-weight: 600; color: var(--navy); }
+    .q-stat.alert { background: var(--gold-tint); border-color: var(--gold-light); color: var(--bronze); }
+    .q-ctx { font-size: 0.88rem; color: var(--muted); line-height: 1.68; margin-bottom: 18px; padding: 12px 14px; background: var(--bg); border-radius: var(--r-sm); border-left: 3px solid var(--gold); }
+    .q-ctx strong { color: var(--navy); font-weight: 600; }
+    .tiles-head { font-size: 0.76rem; font-weight: 700; color: var(--bronze); margin-bottom: 10px; }
+    .tiles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 560px) { .tiles-grid { grid-template-columns: 1fr; } }
+    .tile {
+      position: relative; min-height: 62px; padding: 14px 38px 14px 14px; border: 1.5px solid var(--border);
+      border-radius: var(--r-md); cursor: pointer; background: var(--card); display: flex; align-items: flex-start;
+      gap: 10px; text-align: left; font-family: var(--sans); user-select: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .tile:hover { border-color: var(--gold); box-shadow: var(--shadow-hover); }
+    .tile.selected { border-color: var(--gold); background: var(--gold-tint); box-shadow: 0 0 0 1px var(--gold); }
+    .tile.discuss-tile { border-style: dashed; background: rgba(248, 247, 242, 0.85); }
+    .tile.discuss-tile.selected { border-style: solid; background: var(--gold-tint); }
+    .t-icon { font-size: 1.15rem; line-height: 1.3; flex-shrink: 0; }
+    .t-body { flex: 1; min-width: 0; }
+    .t-title { display: block; font-size: 0.9rem; font-weight: 600; color: var(--navy); line-height: 1.45; margin-bottom: 4px; }
+    .t-sub { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.48; }
+    .t-badge { display: inline-block; margin-top: 6px; background: var(--navy); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: var(--r-full); }
+    .t-badge.gold { background: var(--bronze); }
+    .t-check {
+      position: absolute; top: 13px; right: 12px; width: 20px; height: 20px; border-radius: 6px;
+      border: 1.5px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center;
+    }
+    .tile.is-single .t-check { border-radius: 50%; }
+    .tile.selected .t-check { background: var(--navy); border-color: var(--navy); }
+    .ot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .ot-label { font-size: 0.78rem; font-weight: 700; color: var(--navy); }
+    .ot-lang { font-size: 0.74rem; font-weight: 600; color: var(--bronze); }
+    .ot {
+      width: 100%; min-height: 86px; padding: 11px 13px; border: 1.5px solid var(--border);
+      border-radius: var(--r-md); font-family: var(--sans); font-size: 0.92rem; color: var(--text);
+      background: var(--bg); outline: none; resize: vertical; line-height: 1.6;
+    }
+    .ot:focus { border-color: var(--gold); background: #fff; }
+    .person-alert {
+      display: none; background: var(--warn-bg); border: 1.5px solid var(--warn-border);
+      color: var(--warn); border-radius: var(--r-md); padding: 10px 14px; font-size: 0.84rem;
+      font-weight: 600; margin-bottom: 14px;
+    }
+    .person-alert.show { display: block; }
+    footer.nav {
+      position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(248, 247, 242, 0.97);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--border); z-index: 150;
+    }
+    .nav-inner { max-width: 760px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .btn-group { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
+      padding: 10px 20px; border-radius: var(--r-md); font-family: var(--sans); font-size: 0.9rem;
+      font-weight: 600; cursor: pointer; border: none; outline: none;
+    }
+    .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(18, 41, 74, 0.16); }
+    .btn-secondary { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-skip { background: transparent; color: var(--muted); font-size: 0.84rem; padding: 10px 12px; }
+    .verify-box {
+      border-radius: var(--r-md); padding: 13px 15px; font-size: 0.86rem; font-weight: 600;
+      margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .verify-box.checking { background: var(--navy-tint); border: 1px solid var(--navy-border); color: var(--navy); }
+    .verify-box.verified { background: var(--success-bg); border: 1.5px solid rgba(30, 126, 78, 0.35); color: var(--success); }
+    .verify-box.warning { background: var(--warn-bg); border: 1.5px solid var(--warn-border); color: var(--warn); }
+    .done-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .btn-wa {
+      background: #1b9e4b; color: #fff; min-height: 44px; padding: 10px 18px; border-radius: var(--r-md);
+      font-family: var(--sans); font-size: 0.88rem; font-weight: 600; cursor: pointer; border: none;
+    }
+    .btn-retry {
+      background: var(--navy); color: #fff; min-height: 36px; padding: 6px 14px; border-radius: var(--r-full);
+      font-family: var(--sans); font-size: 0.78rem; font-weight: 600; cursor: pointer; border: none;
+    }
+    .summary-list { display: flex; flex-direction: column; gap: 10px; }
+    .s-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .s-body { flex: 1; min-width: 0; }
+    .s-q { font-size: 0.74rem; font-weight: 700; color: var(--bronze); margin-bottom: 3px; }
+    .s-qtitle { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; line-height: 1.45; }
+    .s-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .s-tag { background: #fff; border: 1px solid var(--navy-border); border-radius: 6px; padding: 4px 9px; font-size: 0.8rem; font-weight: 500; color: var(--navy); }
+    .s-note { font-size: 0.84rem; color: var(--muted); margin-top: 6px; white-space: pre-wrap; line-height: 1.5; }
+    .s-edit { background: transparent; border: none; color: var(--bronze); font-family: var(--sans); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 8px; }
+  </style>
+</head>
+<body>
+
+<div id="configWarningBanner" class="banner">
+  ⚠️ സെർവർ Webhook ഇതുവരെ കണക്ട് ചെയ്തിട്ടില്ല (Admin Setup Pending). ഉത്തരങ്ങൾ തൽക്കാലം ഈ ഫോണിലും WhatsApp വഴിയും മാത്രമേ ലഭിക്കൂ.
+</div>
+<div id="offlineBanner" class="banner">
+  ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല. ഉത്തരങ്ങൾ ഈ ഫോണിൽ സേവ് ചെയ്തിട്ടുണ്ട് — ഓൺലൈനാകുമ്പോൾ തനിയെ സിങ്ക് ആകും.
+</div>
+
+<div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+
+<header class="site-header">
+  <div class="h-top">
+    <div class="brand">
+      <span class="mark">C⚡E</span>
+      <div>
+        <div class="brand-name">CARBON ELECTRICAL</div>
+        <div class="brand-sub">പ്രോജക്ട് പ്ലാനിംഗ്</div>
+      </div>
+    </div>
+    <div class="h-meta">
+      <span class="client-pill" id="clientPill">ഹാരിസ് &amp; സുൽഫി എന്നിവർക്കായി</span>
+      <div class="save-ind" id="saveInd">
+        <span class="save-dot"></span>
+        <span id="saveTxt">തയ്യാറാണ്</span>
+      </div>
+    </div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label" id="progLabel">പ്രാരംഭ വിവരങ്ങൾ</div>
+    <div class="session-tag" id="sessionTag">Ref: വ്യക്തിയെ തിരഞ്ഞെടുക്കുക</div>
+  </div>
+</header>
+
+<main id="mainHost">
+  <div class="recovery-banner" id="recoveryBanner">✓ നിങ്ങൾ നേരത്തെ നൽകിയ ഉത്തരങ്ങൾ തിരികെ ലഭിച്ചു.</div>
+
+  <div class="screen active" id="screen-0">
+    <section class="card">
+      <div class="scope-pill">✓ Phase 1 &amp; Commerce പ്ലാനിംഗ്</div>
+      <h1 class="intro-title">Carbon Electrical — വെബ്സൈറ്റ് അന്തിമ രൂപരേഖ ചോദ്യാവലി</h1>
+      <p class="intro-desc" id="introGreeting">
+        നമസ്കാരം! നമ്മുടെ <strong>carbonelectrical.in</strong> വെബ്സൈറ്റിന്റെ ആദ്യ ഘട്ടം (കാറ്റലോഗ്, OTP ലോഗിൻ, ലൈസൻസ് വെരിഫിക്കേഷൻ) തയ്യാറായിക്കഴിഞ്ഞു. ഇനി <strong>Cart, Checkout, പേയ്‌മെന്റ്, ബില്ലിംഗ് (Non-GST), ഡെലിവറി, Admin മൊബൈൽ നിയന്ത്രണം</strong> എന്നിവ കൃത്യമായി നിർമ്മിക്കുന്നതിനായി 10 ലളിതമായ ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക.
+      </p>
+      <div class="intro-meta">
+        <span>ആകെ ചോദ്യങ്ങൾ: <strong>10</strong></span>
+        <span>വേണ്ട സമയം: <strong>3–4 മിനിറ്റ്</strong></span>
+        <span>സേവിംഗ്: <strong>ഓരോ ടാപ്പിലും തനിയെ സേവ് ആകും</strong></span>
+      </div>
+      <div class="tiles-head">നിങ്ങൾ ആരാണ്? (ഓരോരുത്തരുടെയും ഉത്തരങ്ങൾ വെവ്വേറെ സേവ് ചെയ്യും)</div>
+      <div class="tiles-grid" style="margin-bottom:14px;">
+        <button type="button" class="tile is-single" id="profile_haris" onclick="selectProfile('haris')">
+          <span class="t-icon">👤</span>
+          <span class="t-body">
+            <span class="t-title">ഹാരിസ് (Haris)</span>
+            <span class="t-sub">Carbon Electrical — ഉടമ / പങ്കാളി</span>
+          </span>
+          <span class="t-check"></span>
+        </button>
+        <button type="button" class="tile is-single" id="profile_sulfi" onclick="selectProfile('sulfi')">
+          <span class="t-icon">👤</span>
+          <span class="t-body">
+            <span class="t-title">സുൽഫി (Sulfi)</span>
+            <span class="t-sub">Carbon Electrical — ഉടമ / പങ്കാളി</span>
+          </span>
+          <span class="t-check"></span>
+        </button>
+      </div>
+      <div class="person-alert" id="pickWarning">
+        ⚠️ തുടരുന്നതിന് മുമ്പ് മുകളിൽ നിന്ന് <strong>ഹാരിസ്</strong> അല്ലെങ്കിൽ <strong>സുൽഫി</strong> തിരഞ്ഞെടുക്കുക.
+      </div>
+      <div id="nameWrap" style="display:none;">
+        <label class="field-label" for="nameIn">പേര് / സ്ഥാപനത്തിന്റെ പേര്</label>
+        <input class="name-input" id="nameIn" placeholder="പേര് — Carbon Electrical" oninput="handleNameInput(this.value)">
+      </div>
+    </section>
+  </div>
+
+  <div class="screen" id="screen-done">
+    <section class="card">
+      <div class="scope-pill">✓ പൂർത്തിയായി</div>
+      <h1 class="intro-title" id="doneTitle">നന്ദി! നിങ്ങളുടെ ഉത്തരങ്ങൾ ലഭിച്ചു</h1>
+      <p class="intro-desc">താഴെ നിങ്ങൾ നൽകിയ വിവരങ്ങൾ പരിശോധിക്കാം. എന്തെങ്കിലും തിരുത്തണമെങ്കിൽ "തിരുത്തുക" ബട്ടൺ ഉപയോഗിക്കാം.</p>
+      <div class="verify-box checking" id="verifyBox">
+        <span id="verifyText">ഉത്തരങ്ങൾ സെർവറിൽ സേവ് ചെയ്ത് പരിശോധിക്കുന്നു...</span>
+        <button type="button" class="btn-retry" id="btnRetryVerify" style="display:none;" onclick="runPostSubmitVerification()">വീണ്ടും ശ്രമിക്കുക</button>
+      </div>
+      <div class="done-actions">
+        <button type="button" class="btn-wa" onclick="shareWhatsApp()">WhatsApp വഴി ഉത്തരങ്ങൾ അയയ്ക്കുക</button>
+        <button type="button" class="btn btn-secondary" onclick="goToStep(1, true)">ആദ്യം മുതൽ പരിശോധിക്കുക</button>
+      </div>
+      <div style="margin-bottom:18px;">
+        <label class="field-label" for="finalNoteIn">മറ്റെന്തെങ്കിലും പ്രത്യേക നിർദ്ദേശമുണ്ടോ? (നിർബന്ധമില്ല)</label>
+        <textarea class="ot" id="finalNoteIn" rows="2" placeholder="വെബ്സൈറ്റിനെക്കുറിച്ച് മറ്റ് ആശയങ്ങളുണ്ടെങ്കിൽ ഇവിടെ എഴുതാം..." oninput="handleFinalNote(this.value)"></textarea>
+      </div>
+      <div class="summary-list" id="summaryList"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="nav" id="navBar">
+  <div class="nav-inner">
+    <div class="btn-group">
+      <button type="button" class="btn btn-secondary" id="btnBack" style="display:none;" onclick="prevStep()">← പിന്നോട്ട്</button>
+      <button type="button" class="btn btn-skip" id="btnSkip" style="display:none;" onclick="skipStep()">ഒഴിവാക്കുക</button>
+    </div>
+    <button type="button" class="btn btn-primary" id="btnNext" onclick="nextStep()">ആരംഭിക്കുക →</button>
+  </div>
+</footer>
+
+<script>
+const CONFIG = {
+  WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbzLW0hx1r0Q2MJL0sDCH5d9SeyTeb3qszsn-iwGN1VC0-TtDzLXqWxlZKOR2wDVDsXLjQ/exec",
+  SHARED_TOKEN: "ce_haris_discovery_2026",
+  TOTAL_QUESTIONS: 10,
+  STORAGE_PREFIX: "carbon_standalone_q_"
+};
+
+const PROFILES = {
+  haris: {
+    key: "haris",
+    sessionId: "haris_carbon_01",
+    shortName: "ഹാരിസ് (Haris)",
+    displayName: "ഹാരിസ് (Carbon Electrical)",
+    badgeText: "ഹാരിസിനായി തയ്യാറാക്കിയത്",
+    greeting: "നമസ്കാരം ഹാരിസ്! നമ്മുടെ <strong>carbonelectrical.in</strong> വെബ്സൈറ്റിന്റെ ആദ്യ ഘട്ടം (കാറ്റലോഗ്, OTP ലോഗിൻ, ലൈസൻസ് വെരിഫിക്കേഷൻ) തയ്യാറായിക്കഴിഞ്ഞു. ഇനി <strong>Cart, Checkout, പേയ്‌മെന്റ്, ബില്ലിംഗ് (Non-GST), ഡെലിവറി, Admin മൊബൈൽ നിയന്ത്രണം</strong> എന്നിവ കൃത്യമായി നിർമ്മിക്കുന്നതിനായി 10 ലളിതമായ ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക."
+  },
+  sulfi: {
+    key: "sulfi",
+    sessionId: "sulfi_carbon_01",
+    shortName: "സുൽഫി (Sulfi)",
+    displayName: "സുൽഫി (Carbon Electrical)",
+    badgeText: "സുൽഫിക്കായി തയ്യാറാക്കിയത്",
+    greeting: "നമസ്കാരം സുൽഫി! നമ്മുടെ <strong>carbonelectrical.in</strong> വെബ്സൈറ്റിന്റെ ആദ്യ ഘട്ടം (കാറ്റലോഗ്, OTP ലോഗിൻ, ലൈസൻസ് വെരിഫിക്കേഷൻ) തയ്യാറായിക്കഴിഞ്ഞു. ഇനി <strong>Cart, Checkout, പേയ്‌മെന്റ്, ബില്ലിംഗ് (Non-GST), ഡെലിവറി, Admin മൊബൈൽ നിയന്ത്രണം</strong> എന്നിവ കൃത്യമായി നിർമ്മിക്കുന്നതിനായി 10 ലളിതമായ ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക."
+  }
+};
+
+const QUESTIONS = [
+  {
+    id: 1, shortTitle: "ഹോംപേജ് & കാറ്റലോഗ്",
+    title: "വെബ്സൈറ്റ് (carbonelectrical.in) തുറക്കുമ്പോൾ ആദ്യം എന്താണ് കാണേണ്ടത്?",
+    stats: [{ t: "ഹോംപേജ് ഘടന" }, { t: "5 പ്രധാന വിഭാഗങ്ങൾ (Phase 1)" }],
+    ctx: 'ഇപ്പോൾ സൈറ്റിന്റെ മുകളിൽ ഒരു ബാനറും അതിന് താഴെ കാറ്റഗറികളും പ്രൊഡക്റ്റ് ലിസ്റ്റുമാണ് ഉള്ളത്. പ്രോജക്ട് പ്ലാൻ പ്രകാരം <strong>Featured Products, Special Offers, Popular Brands</strong> എന്നിവ കൂടി എവിടെ വേണമെന്ന് തീരുമാനിക്കണം.',
+    head: "ഏറ്റവും അനുയോജ്യമായ ഘടന തിരഞ്ഞെടുക്കുക", multi: false,
+    ph: "ഉദാഹരണത്തിന്: ആദ്യം ഓഫർ ബാനറും പിന്നെ കാറ്റഗറികളും മതി; അല്ലെങ്കിൽ ഇപ്പോൾ ഉള്ളതുപോലെ നേരെ പ്രൊഡക്റ്റ് ലിസ്റ്റ് മതി...",
+    options: [
+      { id: "offers_then_catalog", ic: "🏠", title: "മുകളിൽ ഓഫറുകളും കാറ്റഗറികളും, അതിനു താഴെ കാറ്റലോഗ്", sub: "Featured ഉൽപ്പന്നങ്ങളും Special Offers-ഉം ആദ്യം കാണിച്ച ശേഷം പ്രൊഡക്റ്റ് ലിസ്റ്റ് നൽകുക", badge: "ശുപാർശ ചെയ്യുന്നത്", badgeGold: true },
+      { id: "catalog_first", ic: "⚡", title: "നേരിട്ട് കാറ്റഗറികളും പ്രൊഡക്റ്റ് സെർച്ചും (വേഗത്തിൽ)", sub: "ഇലക്ട്രീഷ്യൻമാർക്ക് സമയം കളയാതെ ഉടൻ സാധനങ്ങൾ തിരയാനും കാണാനും" },
+      { id: "brands_and_latest", ic: "🏷️", title: "പ്രധാന ബ്രാൻഡുകളും പുതിയ ഉൽപ്പന്നങ്ങളും മുകളിൽ കാണിക്കണം", sub: "Havells, Polycab, Finolex, Philips പോലുള്ള ബ്രാൻഡ് ലോഗോകൾക്ക് മുൻഗണന" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "ഫോണിൽ അല്ലെങ്കിൽ നേരിട്ടുള്ള ചർച്ചയിൽ ഇത് ഉറപ്പിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 2, shortTitle: "മൊബൈൽ Add to Cart",
+    title: "അംഗീകൃത ഇലക്ട്രീഷ്യൻമാർക്ക് മൊബൈലിൽ സാധനങ്ങൾ കാർട്ടിലേക്ക് ചേർക്കാൻ ഏത് രീതിയാണ് നല്ലത്?",
+    stats: [{ t: "മൊബൈൽ ഓർഡറിംഗ്" }, { t: "വേഗത & എളുപ്പം" }],
+    ctx: "ഭൂരിഭാഗം ഇലക്ട്രീഷ്യൻമാരും സൈറ്റിൽ നിന്നോ കടയിൽ നിന്നോ <strong>മൊബൈൽ ഫോണിലൂടെയാകും</strong> സാധനങ്ങൾ തിരഞ്ഞെടുത്ത് ഓർഡർ ചെയ്യുന്നത്.",
+    head: "മൊബൈൽ ലിസ്റ്റിൽ എങ്ങനെ കാണിക്കണം?", multi: false,
+    ph: "മൊബൈൽ ഉപയോഗത്തെക്കുറിച്ച് മറ്റെന്തെങ്കിലും നിർദ്ദേശമുണ്ടെങ്കിൽ ഇവിടെ എഴുതാം...",
+    options: [
+      { id: "inline_qty_add", ic: "➕", title: "ലിസ്റ്റിൽ തന്നെ എണ്ണവും (+/-) 'Add to Cart' ബട്ടണും", sub: "ഓരോ പ്രൊഡക്റ്റിലും കയറാതെ തന്നെ വേഗത്തിൽ ബൾക്ക് ഓർഡർ തയ്യാറാക്കാം", badge: "ഏറ്റവും വേഗത" },
+      { id: "detail_page_only", ic: "📋", title: "പ്രൊഡക്റ്റ് തുറന്ന് വിവരങ്ങൾ കണ്ട ശേഷം മാത്രം Cart ബട്ടൺ", sub: "ലിസ്റ്റ് വൃത്തിയായി ഇരിക്കും; സ്പെസിഫിക്കേഷൻ കണ്ട ശേഷമേ കാർട്ടിൽ ചേർക്കൂ" },
+      { id: "quick_add_only", ic: "🛒", title: "ലിസ്റ്റിൽ ചെറിയൊരു '+ Cart' ബട്ടൺ, എണ്ണം മാറ്റുന്നത് Cart പേജിൽ", sub: "മൊബൈൽ സ്ക്രീൻ നിറയാതെ വേഗത്തിൽ ചേർക്കാനുള്ള സൗകര്യം", badge: "ബാലൻസ്ഡ്", badgeGold: true },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "മൊബൈൽ ഡിസൈൻ കണ്ട് ഒരുമിച്ച് തീരുമാനിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 3, shortTitle: "Special Offers & വില",
+    title: 'സൈറ്റിൽ "Special Offers"-ഉം ഡിസ്കൗണ്ടുകളും എങ്ങനെയാണ് നൽകാൻ ഉദ്ദേശിക്കുന്നത്?',
+    stats: [{ t: "അപ്രൂവ്ഡ് ഉപഭോക്താക്കൾക്ക് മാത്രം" }, { t: "വില പ്രദർശനം" }],
+    ctx: "അഡ്മിൻ അപ്രൂവ് ചെയ്ത ഇലക്ട്രീഷ്യൻമാർക്ക് മാത്രമേ സൈറ്റിൽ വില കാണാൻ കഴിയൂ. ഓഫറുകളും ഡിസ്കൗണ്ടുകളും എങ്ങനെയാണ് കണക്കാക്കേണ്ടത്?",
+    head: "ഒന്നോ അതിലധികമോ രീതികൾ തിരഞ്ഞെടുക്കാം", multi: true,
+    ph: "ഉദാഹരണത്തിന്: കോയിൽ കണക്കിന് വാങ്ങുമ്പോൾ പ്രത്യേകം റേറ്റ്, അല്ലെങ്കിൽ ആഴ്ചതോറും ഓഫർ...",
+    options: [
+      { id: "strike_price", ic: "🏷️", title: "പഴയ വില വെട്ടി പുതിയ ഓഫർ വില (ഉദാ: ₹220 → ₹185)", sub: "സാധാരണ ഹോൾസെയിൽ വിലയും ഓഫർ വിലയും വ്യക്തമായി കാണിക്കും" },
+      { id: "bulk_tier", ic: "📦", title: "കൂടുതൽ എണ്ണം (Box / Coil) എടുക്കുമ്പോൾ പ്രത്യേകം വിലക്കുറവ്", sub: "ഉദാ: 1 പീസ് വിലയും 10+ പീസ് ബൾക്ക് വിലയും വെവ്വേറെ നൽകാം" },
+      { id: "offer_banners", ic: "🎯", title: "പ്രത്യേക 'Offers' വിഭാഗവും പ്രൊമോഷണൽ ബാനറുകളും", sub: "സീസൺ ഓഫറുകളോ പുതിയ സ്റ്റോക്ക് ഓഫറുകളോ പ്രത്യേകം കാണിക്കാം" },
+      { id: "standard_only", ic: "✅", title: "തുടക്കത്തിൽ സാധാരണ ഹോൾസെയിൽ വില മാത്രം മതി", sub: "Phase 1 ലോഞ്ചിന് ശേഷം ഓഫറുകൾ പിന്നീട് ചേർക്കാം" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "വിലനിർണ്ണയ രീതി പിന്നീട് വിശദമായി സംസാരിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 4, shortTitle: "50 പ്രൊഡക്റ്റുകളുടെ വിവരങ്ങൾ",
+    title: "Phase 1-ലെ 50 ഉൽപ്പന്നങ്ങളുടെ ഫോട്ടോയും വിലയും വിവരങ്ങളും ഇപ്പോൾ തയ്യാറാണോ?",
+    stats: [{ t: "LED (10) · Fans (8) · Wiring (14)" }, { t: "Conduits (10) · Tools (8)", alert: true }],
+    ctx: "നിലവിൽ സൈറ്റിൽ 50 സാമ്പിൾ ഉൽപ്പന്നങ്ങളാണ് ഉള്ളത്. യഥാർത്ഥ ബ്രാൻഡുകൾ, മോഡൽ നമ്പറുകൾ, ഹോൾസെയിൽ വില, സ്റ്റോക്ക് എണ്ണം, ഫോട്ടോകൾ എന്നിവ ചേർക്കേണ്ടതുണ്ട്.",
+    head: "നിലവിലെ തയ്യാറെടുപ്പ് തിരഞ്ഞെടുക്കുക", multi: false,
+    ph: "ഏതൊക്കെ ബ്രാൻഡുകളാണ് (ഉദാ: Havells, Finolex, V-Guard, Luker) ഉൾപ്പെടുത്തേണ്ടതെന്ന് ഇവിടെ കുറിക്കാം...",
+    options: [
+      { id: "all_ready", ic: "📊", title: "ലിസ്റ്റും വിലയും ഫോട്ടോയും തയ്യാറാണ് — ഉടൻ അയച്ചുതരാം", sub: "Excel / PDF / WhatsApp വഴി വിവരങ്ങൾ കൈമാറാം" },
+      { id: "prices_ready_photos_pending", ic: "📸", title: "പേരും വിലയും തയ്യാറാണ്; വ്യക്തമായ ഫോട്ടോകൾ ശേഖരിക്കാനുണ്ട്", sub: "കമ്പനി കാറ്റലോഗ് ചിത്രങ്ങളോ കടയിലെ ഫോട്ടോകളോ എടുത്ത് നൽകാം" },
+      { id: "add_via_admin_mobile", ic: "📱", title: "ആദ്യം പ്രധാനപ്പെട്ടവ ചേർക്കാം, ബാക്കി Admin മൊബൈലിലൂടെ അപ്‌ലോഡ് ചെയ്യാം", sub: "Admin പാനലിൽ Product Upload വന്ന ശേഷം നേരിട്ട് ചേർക്കാം" },
+      { id: "revise_list", ic: "✏️", title: "50 ഉൽപ്പന്നങ്ങളുടെ പട്ടികയിൽ മാറ്റങ്ങൾ വരുത്താനുണ്ട്", sub: "ചില വിഭാഗങ്ങളിൽ കൂടുതൽ അല്ലെങ്കിൽ വ്യത്യസ്ത സാധനങ്ങൾ വേണം" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "പ്രൊഡക്റ്റ് ലിസ്റ്റ് ഒരുമിച്ച് ഇരുന്ന് തയ്യാറാക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 5, shortTitle: "ലൈസൻസ് വെരിഫിക്കേഷൻ",
+    title: "ഇലക്ട്രീഷ്യൻമാരെ അപ്രൂവ് ചെയ്യുമ്പോൾ എന്തൊക്കെ രേഖകളാണ് നിർബന്ധമാക്കേണ്ടത്?",
+    stats: [{ t: "OTP + രേഖകൾ" }, { t: "അഡ്മിൻ അപ്രൂവൽ" }],
+    ctx: "നിലവിലെ സിസ്റ്റത്തിൽ മൊബൈൽ OTP-യും ഇലക്ട്രിക്കൽ ലൈസൻസ് ഫയലും (PDF/JPG/PNG) അപ്‌ലോഡ് ചെയ്ത ശേഷം <strong>Admin Approve</strong> ചെയ്താലേ വില കാണാൻ കഴിയൂ.",
+    head: "നിങ്ങളുടെ ബിസിനസ്സ് രീതി അനുസരിച്ച് തിരഞ്ഞെടുക്കുക", multi: false,
+    ph: "ഉദാഹരണത്തിന്: സ്ഥിരം വരുന്ന കസ്റ്റമേഴ്സിന് ലൈസൻസ് നമ്പർ ഇല്ലാതെ അപ്രൂവ് ചെയ്യണോ?",
+    options: [
+      { id: "strict_govt_license", ic: "🪪", title: "സർക്കാർ ഇലക്ട്രിക്കൽ ലൈസൻസ് (Wireman / Supervisor) നിർബന്ധം", sub: "രേഖയും ലൈസൻസ് നമ്പറും പരിശോധിച്ച ശേഷം മാത്രം അപ്രൂവ് ചെയ്യുക", badge: "കൃത്യമായ സുരക്ഷ" },
+      { id: "license_or_trade_proof", ic: "🏪", title: "ലൈസൻസ് ഇല്ലാത്തവർക്ക് ഷോപ്പ് / കോൺട്രാക്ടർ രേഖകൾ അനുവദിക്കാം", sub: "വിസിറ്റിംഗ് കാർഡ്, പഞ്ചായത്ത് ലൈസൻസ് പോലുള്ളവ നോക്കി Admin-ന് തീരുമാനിക്കാം" },
+      { id: "hybrid_known_electricians", ic: "🤝", title: "പുതിയവർക്ക് ലൈസൻസ് നിർബന്ധം; പരിചയമുള്ളവർക്ക് Admin നേരിട്ട് Approve ചെയ്യണം", sub: "നിലവിൽ കടയിൽ വരുന്ന 200 ഇലക്ട്രീഷ്യൻമാരെ വേഗത്തിൽ ഉൾപ്പെടുത്താൻ നല്ലത്", badge: "ലോഞ്ചിന് അനുയോജ്യം", badgeGold: true },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "വെരിഫിക്കേഷൻ നിയമങ്ങൾ ഫോണിൽ സംസാരിച്ച് ഉറപ്പിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 6, shortTitle: "പേയ്‌മെന്റ് & COD",
+    title: "ലോഞ്ച് ചെയ്യുമ്പോൾ ഏതൊക്കെ പേയ്‌മെന്റ് സൗകര്യങ്ങളാണ് വേണ്ടത്?",
+    stats: [{ t: "Razorpay (UPI / Card / NetBanking)" }, { t: "COD ഓപ്ഷൻ" }],
+    ctx: "Razorpay വഴി UPI (GPay, PhonePe), കാർഡുകൾ, നെറ്റ് ബാങ്കിംഗ് എന്നിവ സജ്ജമാക്കാം. കൂടാതെ Admin-ന് Cash on Delivery (COD) ഓൺ/ഓഫ് ചെയ്യാനുള്ള സൗകര്യവുമുണ്ട്.",
+    head: "ഏത് പേയ്‌മെന്റ് രീതിയാണ് വേണ്ടത്?", multi: false,
+    ph: "ഉദാഹരണത്തിന്: ₹5,000 വരെ മാത്രം COD മതി, അല്ലെങ്കിൽ ക്രെഡിറ്റ് കസ്റ്റമേഴ്സിന് പ്രത്യേക ഓപ്ഷൻ...",
+    options: [
+      { id: "razorpay_plus_cod", ic: "💳", title: "Razorpay (UPI / Card / NetBanking) + പ്രാദേശിക ഓർഡറുകൾക്ക് COD", sub: "ഓൺലൈൻ പേയ്‌മെന്റും Admin അനുവദിച്ച സ്ഥലങ്ങളിൽ COD-യും നൽകുക", badge: "ഏറ്റവും സൗകര്യപ്രദം", badgeGold: true },
+      { id: "prepaid_only", ic: "🔒", title: "തുടക്കത്തിൽ ഓൺലൈൻ പേയ്‌മെന്റ് മാത്രം മതി (UPI / Card)", sub: "ക്യാഷ് കളക്ഷൻ റിസ്ക് ഒഴിവാക്കാൻ 100% പ്രീപെയ്ഡ് ഓർഡറുകൾ" },
+      { id: "pickup_or_trusted_cod", ic: "🏬", title: "കടയിൽ വന്ന് വാങ്ങുമ്പോൾ (Pay at Shop) അല്ലെങ്കിൽ വിശ്വസ്തർക്ക് മാത്രം COD", sub: "സാധാരണക്കാർക്ക് ഓൺലൈൻ പേയ്‌മെന്റ്, സ്ഥിരം കസ്റ്റമേഴ്സിന് ക്യാഷ് ഓപ്ഷൻ" },
+      { id: "manual_upi_first", ic: "📲", title: "Razorpay അക്കൗണ്ട് ശരിയാകുന്നത് വരെ UPI QR / Bank Transfer മതി", sub: "പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അല്ലെങ്കിൽ UTR നോക്കി അഡ്മിൻ കൺഫേം ചെയ്യും" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "Razorpay KYC-യും COD പരിധിയും നേരിട്ട് സംസാരിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 7, shortTitle: "ഡെലിവറി & ഷിപ്പിംഗ്",
+    title: "സാധനങ്ങൾ എത്തിച്ചുകൊടുക്കുന്നതും ഡെലിവറി ചാർജും എങ്ങനെയായിരിക്കണം?",
+    stats: [{ t: "ചുങ്കത്തറ / മലപ്പുറം / കേരളം" }, { t: "Checkout ഷിപ്പിംഗ്" }],
+    ctx: "ഓർഡർ കൺഫേം ചെയ്യുമ്പോൾ കാർട്ടിൽ ഡെലിവറി വിലാസവും ഷിപ്പിംഗ് ചാർജും കൃത്യമായി കാണിക്കേണ്ടതുണ്ട്.",
+    head: "നിങ്ങളുടെ ഡെലിവറി രീതി തിരഞ്ഞെടുക്കുക (ഒന്നിലധികം തിരഞ്ഞെടുക്കാം)", multi: true,
+    ph: "ഉദാഹരണത്തിന്: ചുങ്കത്തറ-നിലമ്പൂർ ഭാഗങ്ങളിൽ ഫ്രീ ഡെലിവറി, മറ്റ് ജില്ലകളിലേക്ക് ബസ്/ലോറി പാഴ്സൽ...",
+    options: [
+      { id: "free_above_threshold", ic: "🚚", title: "ഒരു നിശ്ചിത തുകയ്ക്ക് മുകളിൽ ഫ്രീ ഡെലിവറി, താഴെ ഫിക്സഡ് ചാർജ്", sub: "ഉദാ: ₹5,000-ന് മുകളിൽ ഫ്രീ ഡെലിവറി, അതിന് താഴെ ₹100 / ₹150" },
+      { id: "self_pickup", ic: "🏪", title: "കടയിൽ നിന്ന് നേരിട്ട് എടുക്കാനുള്ള സൗകര്യം (Chungathara Pickup)", sub: "ഓൺലൈനിൽ ഓർഡർ ചെയ്ത് കടയിൽ വന്ന് വേഗത്തിൽ സാധനം വാങ്ങാം (ചാർജ് ₹0)" },
+      { id: "zone_pin_rates", ic: "📍", title: "ജില്ല / PIN Code അനുസരിച്ച് വ്യത്യസ്ത ഡെലിവറി ചാർജ്", sub: "മലപ്പുറം ജില്ലയ്ക്ക് കുറഞ്ഞ ചാർജും മറ്റ് ജില്ലകൾക്ക് കൊറിയർ ചാർജും" },
+      { id: "parcel_actuals", ic: "📦", title: "ഓർഡറിന് ശേഷം പാഴ്സൽ / വണ്ടി ചാർജ് Admin ചേർക്കുന്ന രീതി", sub: "പൈപ്പ്, ഫാൻ പോലുള്ള ഭാരമുള്ള സാധനങ്ങൾക്ക് യഥാർത്ഥ ചാർജ് ചേർക്കാം" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "ഡെലിവറി ഏരിയയും നിരക്കുകളും ചർച്ച ചെയ്ത് ഉറപ്പിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 8, shortTitle: "മിനിമം ഓർഡർ പരിധി",
+    title: "ഇതൊരു ഹോൾസെയിൽ സൈറ്റ് ആയതിനാൽ മിനിമം ഓർഡർ പരിധി (Minimum Order) വെയ്ക്കേണ്ടതുണ്ടോ?",
+    stats: [{ t: "B2B ഹോൾസെയിൽ നിയമം" }],
+    ctx: "വെറും ഒരു ചെറിയ സ്വിച്ചോ ടെസ്റ്ററോ മാത്രമായി ഓർഡർ വരുന്നത് ഒഴിവാക്കാൻ മിനിമം ഓർഡർ തുകയോ പായ്ക്ക് എണ്ണമോ നിശ്ചയിക്കാവുന്നതാണ്.",
+    head: "ഏതാണ് നിങ്ങളുടെ ബിസിനസ്സിന് അനുയോജ്യം?", multi: false,
+    ph: "മിനിമം ഓർഡർ തുക (ഉദാ: ₹1,000 അല്ലെങ്കിൽ ₹2,500) ഉണ്ടെങ്കിൽ ഇവിടെ കൃത്യമായി എഴുതുക...",
+    options: [
+      { id: "min_order_value", ic: "💰", title: "മിനിമം ഓർഡർ തുക നിർബന്ധമാക്കണം (ഉദാ: ₹1,000 / ₹2,000)", sub: "നിശ്ചിത തുകയ്ക്ക് മുകളിലാണെങ്കിൽ മാത്രമേ Checkout ചെയ്യാൻ കഴിയൂ" },
+      { id: "item_level_moq", ic: "📦", title: "പ്രത്യേക സാധനങ്ങൾക്ക് മാത്രം മിനിമം പായ്ക്ക് / ബോക്സ് എണ്ണം (MOQ)", sub: "ഉദാ: സ്വിച്ചുകൾ 1 ബോക്സ് വീതവും വലിയ ഫാനുകൾ 1 എണ്ണം വീതവും" },
+      { id: "no_minimum", ic: "🟢", title: "മിനിമം പരിധി വേണ്ട — എത്ര ചെറിയ ഓർഡറും സ്വീകരിക്കാം", sub: "തുടക്കത്തിൽ കൂടുതൽ ഇലക്ട്രീഷ്യൻമാർ ഉപയോഗിക്കാൻ പരിധിയില്ലാത്തതാണ് നല്ലത്" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "ഹോൾസെയിൽ പരിധി പിന്നീട് തീരുമാനിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 9, shortTitle: "Non-GST ബിൽ & ഭാവി GST",
+    title: "GST രജിസ്ട്രേഷൻ ആകുന്നത് വരെ നൽകുന്ന Non-GST PDF ഇൻവോയ്‌സിൽ എന്തൊക്കെ വേണം?",
+    stats: [{ t: "നിലവിൽ: Non-GST Commercial Bill", alert: true }, { t: "ഭാവിയിൽ: CGST/SGST/IGST Ready" }],
+    ctx: "പ്രോജക്ട് നിർദ്ദേശപ്രകാരം <strong>GSTIN ചേർക്കുന്നത് വരെ നികുതി ഇല്ലാത്ത Non-GST Commercial Invoice</strong> മാത്രമേ ജനറേറ്റ് ചെയ്യൂ. ബില്ലിന്റെ രൂപകൽപ്പന എങ്ങനെയായിരിക്കണം?",
+    head: "ഇൻവോയ്‌സിൽ ഉൾപ്പെടുത്തേണ്ട കാര്യങ്ങൾ തിരഞ്ഞെടുക്കുക", multi: true,
+    ph: "GST രജിസ്ട്രേഷൻ ഏകദേശം എപ്പോൾ പ്രതീക്ഷിക്കാം? ബില്ലിൽ വേറെന്തെങ്കിലും നിബന്ധനകൾ എഴുതണോ?",
+    options: [
+      { id: "clean_commercial_bill", ic: "📄", title: "വൃത്തിയുള്ള Non-GST Commercial Bill മതി", sub: "Carbon Electrical വിലാസം, ബിൽ നമ്പർ, തീയതി, കസ്റ്റമർ പേര്, സാധനങ്ങൾ, ആകെ തുക" },
+      { id: "seal_and_upi_qr", ic: "🔏", title: "കടയുടെ സീലും ഒപ്പും + പേയ്‌മെന്റ് UPI QR കോഡും ബില്ലിൽ വേണം", sub: "ബിൽ കാണുമ്പോൾ തന്നെ വിശ്വാസ്യതയും പെട്ടെന്ന് പണമടയ്ക്കാനും സഹായിക്കും" },
+      { id: "sku_model_warranty", ic: "🛡️", title: "ബില്ലിൽ ഓരോ സാധനത്തിന്റെയും SKU, Model Number, Warranty എന്നിവ കാണിക്കണം", sub: "ഭാവിയിൽ വാറന്റി ക്ലെയിം ചെയ്യുമ്പോൾ ഇലക്ട്രീഷ്യൻമാർക്ക് ഇത് ഉപകാരപ്പെടും" },
+      { id: "bank_details_footer", ic: "🏦", title: "ബാങ്ക് അക്കൗണ്ട് വിവരങ്ങളും റിട്ടേൺ നിബന്ധനകളും താഴെ ചേർക്കണം", sub: "NEFT/IMPS വഴി പണമയക്കുന്നവർക്കായി അക്കൗണ്ട് നമ്പർ ഉൾപ്പെടുത്തുക" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "ഇൻവോയ്‌സ് സാമ്പിൾ കണ്ട ശേഷം അന്തിമമാക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 10, shortTitle: "അഡ്മിൻ & നോട്ടിഫിക്കേഷൻ",
+    title: "പുതിയ ഇലക്ട്രീഷ്യൻ രജിസ്റ്റർ ചെയ്യുമ്പോഴും ഓർഡർ വരുമ്പോഴും നിങ്ങൾക്ക് എങ്ങനെ അറിയിപ്പ് ലഭിക്കണം?",
+    stats: [{ t: "Admin മൊബൈൽ നിയന്ത്രണം" }, { t: "WhatsApp / SMS / Email" }],
+    ctx: "മൊബൈലിൽ നിന്നുതന്നെ പ്രൊഡക്റ്റ് ചേർക്കാനും വില മാറ്റാനും ഓർഡർ സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ് ചെയ്യാനും പറ്റുന്ന Admin പാനലാണ് തയ്യാറാക്കുന്നത്.",
+    head: "ഏറ്റവും സൗകര്യപ്രദമായ നോട്ടിഫിക്കേഷൻ രീതി തിരഞ്ഞെടുക്കുക", multi: true,
+    ph: "Admin ഉപയോഗിക്കുന്ന ഫോൺ നമ്പറും (+91 7012652323 ആണോ മറ്റൊന്നാണോ?) Email ID-യും ഇവിടെ നൽകാം...",
+    options: [
+      { id: "admin_whatsapp_alerts", ic: "💬", title: "പുതിയ രജിസ്ട്രേഷനും ഓർഡറും ഉടൻ WhatsApp മെസ്സേജായി എനിക്ക് വരണം", sub: "ഒരു ഓർഡർ പോലും മിസ്സാവാതിരിക്കാൻ തത്സമയ വാട്സ്ആപ്പ് അലേർട്ട്", badge: "ഏറ്റവും ജനപ്രിയം", badgeGold: true },
+      { id: "admin_email_alerts", ic: "📧", title: "Email വഴിയും അറിയിപ്പും ഓർഡർ കോപ്പിയും ലഭിക്കണം", sub: "ബിൽ കോപ്പികളും രേഖകളും ഇമെയിലിൽ സൂക്ഷിക്കാൻ" },
+      { id: "customer_auto_updates", ic: "🔔", title: "ഇലക്ട്രീഷ്യൻമാർക്ക് SMS / WhatsApp വഴി Approval & Shipping അപ്‌ഡേറ്റുകൾ പോകണം", sub: "അപ്രൂവൽ ലഭിക്കുമ്പോഴും സാധനം അയക്കുമ്പോഴും ഓട്ടോമാറ്റിക് സന്ദേശം" },
+      { id: "dashboard_only_start", ic: "📊", title: "തുടക്കത്തിൽ Admin ഡാഷ്‌ബോർഡിൽ കണ്ടാൽ മതി + WhatsApp ബട്ടൺ ലിങ്ക്", sub: "ഓരോ ഓർഡറിനൊപ്പവും കസ്റ്റമറെ നേരിട്ട് വിളിക്കാനും വാട്സ്ആപ്പ് ചെയ്യാനും ബട്ടൺ" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "WhatsApp API / SMS ചെലവുകൾ നോക്കി തീരുമാനിക്കാം", isDiscuss: true }
+    ]
+  }
+];
+
+let state = { sessionId: "", profileKey: null, respondentName: "", currentStep: 0, isCompleted: false, pendingSync: false, answers: {}, finalNote: "" };
+let syncInFlight = false;
+let queuedSync = false;
+let debounceTimer = null;
+
+function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[m])); }
+function webhookReady() { return CONFIG.WEBHOOK_URL && !CONFIG.WEBHOOK_URL.includes("REPLACE_WITH"); }
+function setSaveUI(text, cls) {
+  document.getElementById("saveTxt").textContent = text;
+  document.getElementById("saveInd").className = "save-ind" + (cls ? " " + cls : "");
+}
+
+function emptyAnswers() {
+  const m = {};
+  QUESTIONS.forEach(q => { m[String(q.id)] = { selectedIds: [], selected: [], note: "" }; });
+  return m;
+}
+
+function saveLocal(pending) {
+  if (!state.sessionId) return;
+  if (typeof pending === "boolean") state.pendingSync = pending;
+  try { localStorage.setItem(CONFIG.STORAGE_PREFIX + state.sessionId, JSON.stringify(state)); } catch (e) {}
+}
+
+function buildPayload() {
+  return JSON.stringify({
+    token: CONFIG.SHARED_TOKEN,
+    sessionId: state.sessionId,
+    respondentName: state.respondentName,
+    currentStep: state.currentStep,
+    isCompleted: state.isCompleted,
+    answers: state.answers,
+    finalNote: state.finalNote,
+    userAgent: navigator.userAgent
+  });
+}
+
+function flushSync(isUnload) {
+  clearTimeout(debounceTimer);
+  if (!state.sessionId) return Promise.resolve(false);
+  if (!webhookReady()) {
+    saveLocal(true);
+    setSaveUI("ഫോണിൽ സേവ് ചെയ്തു (WhatsApp വഴി അയയ്ക്കാം)", "pending");
+    return Promise.resolve(false);
+  }
+  const bodyStr = buildPayload();
+  if (isUnload) {
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon(CONFIG.WEBHOOK_URL, new Blob([bodyStr], { type: "text/plain;charset=UTF-8" }));
+      fetch(CONFIG.WEBHOOK_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: bodyStr });
+    } catch (e) {}
+    return Promise.resolve(false);
+  }
+  if (!navigator.onLine) {
+    saveLocal(true);
+    setSaveUI("ഓഫ്‌ലൈൻ (ഫോണിൽ സേവ് ചെയ്തു)", "pending");
+    return Promise.resolve(false);
+  }
+  if (syncInFlight) { queuedSync = true; return Promise.resolve(false); }
+  syncInFlight = true;
+  queuedSync = false;
+  setSaveUI("സെർവറിലേക്ക് സേവ് ചെയ്യുന്നു...", "syncing");
+  return fetch(CONFIG.WEBHOOK_URL, {
+    method: "POST", mode: "no-cors", keepalive: true,
+    headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: bodyStr
+  }).then(() => {
+    syncInFlight = false;
+    if (queuedSync) return flushSync(false);
+    saveLocal(false);
+    setSaveUI("സെർവറിൽ സേവ് ചെയ്തു ✓", "synced");
+    return true;
+  }).catch(() => {
+    syncInFlight = false;
+    saveLocal(true);
+    setSaveUI("ഫോണിൽ സേവ് ചെയ്തു (വീണ്ടും ശ്രമിക്കും)", "pending");
+    return false;
+  });
+}
+
+function scheduleSync() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => flushSync(false), 650);
+}
+
+async function verifySavedOnServer() {
+  const box = document.getElementById("verifyBox");
+  const txt = document.getElementById("verifyText");
+  const retry = document.getElementById("btnRetryVerify");
+  if (!webhookReady()) {
+    box.className = "verify-box warning";
+    txt.textContent = "⚠️ Google Sheet Webhook കണക്ട് ചെയ്തിട്ടില്ലാത്തതിനാൽ താഴെയുള്ള 'WhatsApp വഴി ഉത്തരങ്ങൾ അയയ്ക്കുക' ബട്ടൺ അമർത്തുക.";
+    retry.style.display = "none";
+    return;
+  }
+  box.className = "verify-box checking";
+  txt.textContent = "ഉത്തരങ്ങൾ Google Sheet-ൽ സേവ് ആയോ എന്ന് പരിശോധിക്കുന്നു...";
+  retry.style.display = "none";
+  await flushSync(false);
+  const waits = [1000, 1600, 2200];
+  for (let i = 0; i < waits.length; i++) {
+    await new Promise(r => setTimeout(r, waits[i]));
+    try {
+      const url = `${CONFIG.WEBHOOK_URL}?action=get&id=${encodeURIComponent(state.sessionId)}&token=${encodeURIComponent(CONFIG.SHARED_TOKEN)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && d.found && d.isCompleted) {
+          box.className = "verify-box verified";
+          txt.textContent = `✓ ഉത്തരങ്ങൾ സുരക്ഷിതമായി സേവ് ചെയ്ത് ഉറപ്പാക്കി (Ref: ${state.sessionId})`;
+          setSaveUI("സെർവറിൽ സേവ് ചെയ്തു ✓", "synced");
+          return;
+        }
+      }
+    } catch (e) {}
+  }
+  box.className = "verify-box warning";
+  txt.textContent = "⚠️ ഉത്തരങ്ങൾ ഫോണിൽ സേവ് ചെയ്തിട്ടുണ്ട്, പക്ഷെ സെർവർ സ്ഥിരീകരണം ലഭിച്ചില്ല. 'വീണ്ടും ശ്രമിക്കുക' അല്ലെങ്കിൽ WhatsApp വഴി അയയ്ക്കുക.";
+  retry.style.display = "inline-block";
+}
+
+function buildQuestionScreens() {
+  const main = document.getElementById("mainHost");
+  const doneEl = document.getElementById("screen-done");
+  QUESTIONS.forEach(q => {
+    const sec = document.createElement("div");
+    sec.className = "screen";
+    sec.id = "screen-" + q.id;
+    const statsHtml = (q.stats || []).map(s => `<span class="q-stat${s.alert ? " alert" : ""}">${esc(s.t)}</span>`).join("");
+    const checkSvg = q.multi
+      ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+      : `<svg width="10" height="10" viewBox="0 0 10 10" fill="#FFFFFF"><circle cx="5" cy="5" r="4"></circle></svg>`;
+    const tilesHtml = q.options.map(opt => `
+      <button type="button" class="tile ${q.multi ? "" : "is-single"} ${opt.isDiscuss ? "discuss-tile" : ""}" id="tile_${q.id}_${opt.id}" onclick="toggleOpt(${q.id}, '${opt.id}')">
+        <span class="t-icon">${opt.ic}</span>
+        <span class="t-body">
+          <span class="t-title">${esc(opt.title)}</span>
+          <span class="t-sub">${esc(opt.sub)}</span>
+          ${opt.badge ? `<span class="t-badge${opt.badgeGold ? " gold" : ""}">${esc(opt.badge)}</span>` : ""}
+        </span>
+        <span class="t-check">${checkSvg}</span>
+      </button>`).join("");
+    sec.innerHTML = `
+      <section class="card">
+        <div class="q-head-row">
+          <span class="q-num">ചോദ്യം ${q.id} / ${CONFIG.TOTAL_QUESTIONS}</span>
+          <span class="q-rule">${q.multi ? "അനുയോജ്യമായവയെല്ലാം തിരഞ്ഞെടുക്കാം" : "ഏതെങ്കിലും ഒന്ന് തിരഞ്ഞെടുക്കുക"}</span>
+        </div>
+        <h2 class="q-title">${esc(q.title)}</h2>
+        ${statsHtml ? `<div class="q-stats">${statsHtml}</div>` : ""}
+        <div class="q-ctx">${q.ctx}</div>
+        <div class="tiles-head">${esc(q.head)}</div>
+        <div class="tiles-grid">${tilesHtml}</div>
+        <div class="ot-head">
+          <label class="ot-label" for="ot-${q.id}">കൂടുതൽ വിവരങ്ങളോ അഭിപ്രായമോ (നിർബന്ധമില്ല)</label>
+          <span class="ot-lang">മലയാളം / English</span>
+        </div>
+        <textarea class="ot" id="ot-${q.id}" rows="3" placeholder="${esc(q.ph)}" oninput="handleNote(${q.id}, this.value)"></textarea>
+      </section>`;
+    main.insertBefore(sec, doneEl);
+  });
+}
+
+function updateProfileUI(key) {
+  ["haris", "sulfi"].forEach(k => {
+    const btn = document.getElementById("profile_" + k);
+    if (!btn) return;
+    const on = k === key;
+    btn.classList.toggle("selected", on);
+    btn.querySelector(".t-check").innerHTML = on ? `<svg width="10" height="10" viewBox="0 0 10 10" fill="#FFFFFF"><circle cx="5" cy="5" r="4"></circle></svg>` : "";
+  });
+  const p = PROFILES[key];
+  document.getElementById("clientPill").textContent = p ? p.badgeText : "ഹാരിസ് & സുൽഫി എന്നിവർക്കായി";
+  document.getElementById("introGreeting").innerHTML = p ? p.greeting : document.getElementById("introGreeting").innerHTML;
+  document.getElementById("sessionTag").textContent = "Ref: " + (state.sessionId || "വ്യക്തിയെ തിരഞ്ഞെടുക്കുക");
+  document.getElementById("nameWrap").style.display = state.sessionId ? "block" : "none";
+  document.getElementById("nameIn").value = state.respondentName || "";
+}
+
+async function loadSession(sid, defaultName, profileKey) {
+  state = { sessionId: sid, profileKey: profileKey, respondentName: defaultName, currentStep: 0, isCompleted: false, pendingSync: false, answers: emptyAnswers(), finalNote: "" };
+  let restored = false;
+  try {
+    const raw = localStorage.getItem(CONFIG.STORAGE_PREFIX + sid);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed, sessionId: sid, profileKey: profileKey, respondentName: parsed.respondentName || defaultName, answers: { ...emptyAnswers(), ...(parsed.answers || {}) } };
+      restored = Object.values(state.answers).some(a => (a.selectedIds || []).length > 0 || (a.note || "").trim() !== "");
+    }
+  } catch (e) {}
+  updateProfileUI(profileKey);
+  if (restored) {
+    const b = document.getElementById("recoveryBanner");
+    b.classList.add("show");
+    setTimeout(() => b.classList.remove("show"), 4500);
+  }
+  if (webhookReady() && navigator.onLine) {
+    try {
+      const url = `${CONFIG.WEBHOOK_URL}?action=get&id=${encodeURIComponent(sid)}&token=${encodeURIComponent(CONFIG.SHARED_TOKEN)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && d.found && state.sessionId === sid) {
+          QUESTIONS.forEach(q => {
+            const k = String(q.id);
+            const loc = state.answers[k];
+            const hasLocal = loc && ((loc.selectedIds || []).length > 0 || (loc.note || "").trim() !== "");
+            const srv = (d.answers || {})[k];
+            if (!hasLocal && srv && ((srv.selectedIds || []).length > 0 || (srv.note || "").trim() !== "")) {
+              state.answers[k] = { selectedIds: srv.selectedIds || [], selected: srv.selected || [], note: srv.note || "" };
+            }
+          });
+          if (d.respondentName && !state.pendingSync) state.respondentName = d.respondentName;
+          if (d.finalNote && !state.finalNote) state.finalNote = d.finalNote;
+          if (d.isCompleted && !state.pendingSync) { state.isCompleted = true; state.currentStep = CONFIG.TOTAL_QUESTIONS + 1; }
+          saveLocal(false);
+          updateProfileUI(profileKey);
+          setSaveUI("സെർവറിൽ സേവ് ചെയ്തു ✓", "synced");
+        }
+      }
+    } catch (e) {}
+  }
+  goToStep(state.isCompleted ? CONFIG.TOTAL_QUESTIONS + 1 : state.currentStep, false);
+}
+
+function selectProfile(key) {
+  document.getElementById("pickWarning").classList.remove("show");
+  const p = PROFILES[key];
+  const url = new URL(window.location.href);
+  url.searchParams.set("id", p.sessionId);
+  window.history.replaceState({ step: 0 }, "", url.toString());
+  loadSession(p.sessionId, p.displayName, key);
+}
+
+function handleNameInput(v) { state.respondentName = v; saveLocal(true); scheduleSync(); }
+function handleFinalNote(v) { state.finalNote = v; saveLocal(true); scheduleSync(); }
+function handleNote(qId, v) { state.answers[String(qId)].note = v; saveLocal(true); scheduleSync(); }
+
+function toggleOpt(qId, optId) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  const ans = state.answers[String(qId)];
+  let ids = (ans.selectedIds || []).slice();
+  if (!q.multi) { ids = [optId]; }
+  else if (optId === "discuss") { ids = ids.includes("discuss") ? [] : ["discuss"]; }
+  else {
+    ids = ids.filter(id => id !== "discuss");
+    ids = ids.includes(optId) ? ids.filter(id => id !== optId) : [...ids, optId];
+  }
+  ans.selectedIds = ids;
+  ans.selected = q.options.filter(o => ids.includes(o.id)).map(o => o.title);
+  syncQDom(qId);
+  saveLocal(true);
+  flushSync(false);
+}
+
+function syncQDom(qId) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  const ans = state.answers[String(qId)] || { selectedIds: [], note: "" };
+  q.options.forEach(o => {
+    const el = document.getElementById(`tile_${qId}_${o.id}`);
+    if (el) el.classList.toggle("selected", (ans.selectedIds || []).includes(o.id));
+  });
+  const ta = document.getElementById("ot-" + qId);
+  if (ta) ta.value = ans.note || "";
+}
+
+function renderSummary() {
+  const list = document.getElementById("summaryList");
+  list.innerHTML = "";
+  const p = PROFILES[state.profileKey];
+  document.getElementById("doneTitle").textContent = `നന്ദി ${p ? p.shortName.split(" ")[0] : ""}! നിങ്ങളുടെ ഉത്തരങ്ങൾ ലഭിച്ചു`;
+  document.getElementById("finalNoteIn").value = state.finalNote || "";
+  QUESTIONS.forEach(q => {
+    const ans = state.answers[String(q.id)] || { selected: [], note: "" };
+    const tags = (ans.selected || []).length
+      ? ans.selected.map(t => `<span class="s-tag">${esc(t)}</span>`).join("")
+      : `<span class="s-tag" style="color:var(--subtle);">തിരഞ്ഞെടുത്തിട്ടില്ല / ഒഴിവാക്കി</span>`;
+    const note = (ans.note || "").trim() ? `<div class="s-note">കുറിപ്പ്: ${esc(ans.note.trim())}</div>` : "";
+    const div = document.createElement("div");
+    div.className = "s-item";
+    div.innerHTML = `<div class="s-body"><div class="s-q">ചോദ്യം ${q.id} · ${esc(q.shortTitle)}</div><div class="s-qtitle">${esc(q.title)}</div><div class="s-tags">${tags}</div>${note}</div><button type="button" class="s-edit" onclick="goToStep(${q.id}, true)">തിരുത്തുക</button>`;
+    list.appendChild(div);
+  });
+}
+
+function goToStep(step, push) {
+  step = Math.max(0, Math.min(CONFIG.TOTAL_QUESTIONS + 1, step));
+  state.currentStep = step;
+  if (step > CONFIG.TOTAL_QUESTIONS) state.isCompleted = true;
+  saveLocal();
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById(step === 0 ? "screen-0" : step > CONFIG.TOTAL_QUESTIONS ? "screen-done" : "screen-" + step);
+  if (target) target.classList.add("active");
+  if (step >= 1 && step <= CONFIG.TOTAL_QUESTIONS) syncQDom(step);
+  if (step > CONFIG.TOTAL_QUESTIONS) { renderSummary(); verifySavedOnServer(); }
+  document.getElementById("progFill").style.width = (step === 0 ? 0 : Math.min(Math.round((step / CONFIG.TOTAL_QUESTIONS) * 100), 100)) + "%";
+  document.getElementById("progLabel").textContent = step === 0 ? "പ്രാരംഭ വിവരങ്ങൾ" : step > CONFIG.TOTAL_QUESTIONS ? "പൂർത്തിയായി — ഉത്തരങ്ങളുടെ സംഗ്രഹം" : `ചോദ്യം ${step} / ${CONFIG.TOTAL_QUESTIONS}`;
+  document.getElementById("navBar").style.display = step > CONFIG.TOTAL_QUESTIONS ? "none" : "";
+  document.getElementById("btnBack").style.display = step > 0 ? "inline-flex" : "none";
+  document.getElementById("btnSkip").style.display = step > 0 ? "inline-flex" : "none";
+  document.getElementById("btnNext").textContent = step === 0 ? "ആരംഭിക്കുക →" : step === CONFIG.TOTAL_QUESTIONS ? "സമർപ്പിക്കുക ✓" : "അടുത്തത് →";
+  if (push) window.history.pushState({ step }, "", window.location.href);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function nextStep() {
+  if (state.currentStep === 0 && !state.sessionId) {
+    document.getElementById("pickWarning").classList.add("show");
+    return;
+  }
+  goToStep(state.currentStep + 1, true);
+  if (state.currentStep <= CONFIG.TOTAL_QUESTIONS) flushSync(false);
+}
+function prevStep() { flushSync(false); goToStep(state.currentStep - 1, true); }
+function skipStep() { nextStep(); }
+
+function shareWhatsApp() {
+  const lines = ["*CARBON ELECTRICAL — പ്രോജക്ട് പ്ലാനിംഗ് ഉത്തരങ്ങൾ*", `പേര്: ${state.respondentName || "Carbon Electrical"}`, `സെഷൻ ID: ${state.sessionId}`, ""];
+  QUESTIONS.forEach(q => {
+    const ans = state.answers[String(q.id)] || { selected: [], note: "" };
+    lines.push(`*${q.id}. ${q.shortTitle}*`);
+    lines.push(`തിരഞ്ഞെടുപ്പ്: ${(ans.selected || []).length ? ans.selected.join("; ") : "(ഒഴിവാക്കി)"}`);
+    if ((ans.note || "").trim()) lines.push(`കുറിപ്പ്: ${ans.note.trim()}`);
+    lines.push("");
+  });
+  if ((state.finalNote || "").trim()) lines.push(`*പ്രത്യേക നിർദ്ദേശം:* ${state.finalNote.trim()}`);
+  window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  buildQuestionScreens();
+  if (!webhookReady()) document.getElementById("configWarningBanner").style.display = "block";
+  if (!navigator.onLine) document.getElementById("offlineBanner").style.display = "block";
+  window.addEventListener("online", () => { document.getElementById("offlineBanner").style.display = "none"; if (state.pendingSync) flushSync(false); });
+  window.addEventListener("offline", () => { document.getElementById("offlineBanner").style.display = "block"; });
+  window.addEventListener("popstate", e => { if (e.state && typeof e.state.step === "number") goToStep(e.state.step, false); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSync(true); });
+  window.addEventListener("pagehide", () => flushSync(true));
+
+  const params = new URLSearchParams(window.location.search);
+  const rawId = (params.get("id") || "").trim();
+  const person = (params.get("person") || "").trim().toLowerCase();
+  if (rawId) {
+    const key = rawId.toLowerCase().includes("sulfi") ? "sulfi" : rawId.toLowerCase().includes("haris") ? "haris" : null;
+    loadSession(rawId, key ? PROFILES[key].displayName : "Carbon Electrical", key);
+  } else if (person === "haris" || person === "sulfi") {
+    selectProfile(person);
+  }
+});
+</script>
+</body>
+</html>
