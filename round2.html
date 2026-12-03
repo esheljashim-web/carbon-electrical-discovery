@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Carbon Electrical — റൗണ്ട് 2 ചോദ്യാവലി (ഡെലിവറി, പേയ്‌മെന്റ് &amp; സ്റ്റോക്ക്)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #12294a;
+      --navy-dark: #0a192f;
+      --navy-tint: rgba(18, 41, 74, 0.045);
+      --navy-border: rgba(18, 41, 74, 0.13);
+      --gold: #c39a5b;
+      --gold-tint: rgba(195, 154, 91, 0.13);
+      --gold-light: #e5d2b0;
+      --bronze: #8a6620;
+      --bg: #f8f7f2;
+      --card: #ffffff;
+      --text: #12294a;
+      --muted: #4f6174;
+      --subtle: #5c6d80;
+      --border: #e6e2d8;
+      --success: #1e7e4e;
+      --success-bg: rgba(30, 126, 78, 0.09);
+      --warn: #8a5a00;
+      --warn-bg: #fff8e6;
+      --warn-border: #f2d184;
+      --serif: 'Playfair Display', 'Noto Sans Malayalam', Georgia, serif;
+      --sans: 'Noto Sans Malayalam', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --r-full: 9999px;
+      --shadow-card: 0 4px 14px rgba(18, 41, 74, 0.045), 0 1px 3px rgba(18, 41, 74, 0.025);
+      --shadow-hover: 0 8px 22px rgba(18, 41, 74, 0.08), 0 2px 6px rgba(18, 41, 74, 0.03);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { display: flex; flex-direction: column; overflow-x: hidden; padding-bottom: 112px; }
+    .banner {
+      display: none;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-bottom: 1px solid var(--warn-border);
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .prog-track { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(195, 154, 91, 0.22); z-index: 200; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--bronze)); transition: width 0.35s var(--ease); }
+    header.site-header { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 20px 10px; display: flex; flex-direction: column; gap: 10px; }
+    .h-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .mark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+      padding: 6px 10px; border-radius: 10px; background: var(--navy); color: #fff;
+      font-weight: 700; font-size: 0.92rem; letter-spacing: 0.04em; border: 1px solid var(--gold);
+    }
+    .brand-name { font-family: var(--serif); font-size: 0.96rem; font-weight: 700; color: var(--navy); line-height: 1.15; }
+    .brand-sub { font-size: 0.66rem; font-weight: 700; color: var(--bronze); letter-spacing: 0.08em; }
+    .h-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .client-pill {
+      display: inline-flex; align-items: center; padding: 4px 11px;
+      background: var(--navy-tint); border: 1px solid var(--navy-border);
+      border-radius: var(--r-full); font-size: 0.74rem; font-weight: 600; color: var(--navy);
+    }
+    .save-ind {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+      background: #fff; border: 1px solid var(--border); border-radius: var(--r-full);
+      font-size: 0.74rem; font-weight: 600; color: var(--muted); transition: all 0.25s ease;
+    }
+    .save-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .save-ind.synced { color: var(--success); border-color: rgba(30, 126, 78, 0.25); background: var(--success-bg); }
+    .save-ind.synced .save-dot { background: var(--success); }
+    .save-ind.syncing .save-dot { animation: pulse 1s infinite alternate; }
+    .save-ind.pending { color: var(--warn); border-color: var(--warn-border); background: var(--warn-bg); }
+    .save-ind.pending .save-dot { background: var(--warn); }
+    @keyframes pulse { 0% { opacity: 0.35; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.15); } }
+    .prog-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .prog-label { font-size: 0.78rem; font-weight: 700; color: var(--bronze); }
+    .session-tag { font-size: 0.72rem; color: var(--subtle); font-weight: 500; }
+    main { width: 100%; max-width: 760px; margin: 0 auto; padding: 6px 20px 24px; flex: 1; }
+    .recovery-banner {
+      display: none; align-items: center; gap: 8px; background: var(--success-bg);
+      border: 1px solid rgba(30, 126, 78, 0.25); border-radius: var(--r-md);
+      padding: 10px 14px; margin-bottom: 14px; font-size: 0.84rem; font-weight: 600; color: var(--success);
+    }
+    .recovery-banner.show { display: flex; }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.22s var(--ease); }
+    @keyframes fadeIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px 22px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+    .scope-pill {
+      display: inline-flex; align-items: center; gap: 5px; background: var(--success-bg);
+      border: 1px solid rgba(30, 126, 78, 0.22); border-radius: var(--r-full);
+      padding: 4px 11px; font-size: 0.74rem; font-weight: 700; color: var(--success); margin-bottom: 12px;
+    }
+    .intro-title { font-size: 1.38rem; font-weight: 700; color: var(--navy); line-height: 1.38; margin-bottom: 10px; }
+    .intro-desc { font-size: 0.93rem; color: var(--muted); margin-bottom: 14px; line-height: 1.72; }
+    .example-box {
+      background: var(--gold-tint); border: 1.5px solid var(--gold-light); border-left: 4px solid var(--gold);
+      border-radius: var(--r-md); padding: 14px 15px; margin-bottom: 16px;
+    }
+    .example-tag { font-size: 0.74rem; font-weight: 700; color: var(--bronze); margin-bottom: 5px; letter-spacing: 0.03em; }
+    .example-text { font-size: 0.92rem; font-weight: 600; color: var(--navy); line-height: 1.65; }
+    .settled-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+    }
+    .settled-chip {
+      font-size: 0.74rem; font-weight: 600; color: var(--success);
+      background: var(--success-bg); border: 1px solid rgba(30, 126, 78, 0.2);
+      border-radius: var(--r-full); padding: 3px 10px;
+    }
+    .intro-meta {
+      display: flex; gap: 10px 18px; flex-wrap: wrap; margin-bottom: 20px;
+      padding: 12px 14px; background: var(--bg); border-radius: var(--r-md); border: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .intro-meta strong { color: var(--navy); }
+    .field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .name-input {
+      width: 100%; min-height: 46px; padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: var(--r-md); font-family: var(--sans); font-size: 0.95rem;
+      color: var(--text); background: var(--bg); outline: none;
+    }
+    .name-input:focus { border-color: var(--gold); background: #fff; }
+    .q-head-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .q-num { font-size: 0.78rem; font-weight: 700; color: var(--bronze); }
+    .q-rule { font-size: 0.74rem; font-weight: 600; color: var(--navy); background: var(--navy-tint); border: 1px solid var(--navy-border); border-radius: var(--r-full); padding: 3px 10px; }
+    .q-title { font-size: 1.22rem; font-weight: 700; color: var(--navy); line-height: 1.45; margin-bottom: 12px; }
+    .q-stats { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-stat { background: var(--navy-tint); border: 1px solid var(--navy-border); border-radius: var(--r-full); padding: 3px 10px; font-size: 0.74rem; font-weight: 600; color: var(--navy); }
+    .q-stat.alert { background: var(--gold-tint); border-color: var(--gold-light); color: var(--bronze); }
+    .q-ctx { font-size: 0.88rem; color: var(--muted); line-height: 1.68; margin-bottom: 16px; padding: 12px 14px; background: var(--bg); border-radius: var(--r-sm); border-left: 3px solid var(--gold); }
+    .q-ctx strong { color: var(--navy); font-weight: 600; }
+    .tiles-head { font-size: 0.76rem; font-weight: 700; color: var(--bronze); margin-bottom: 10px; }
+    .tiles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 560px) { .tiles-grid { grid-template-columns: 1fr; } }
+    .tile {
+      position: relative; min-height: 62px; padding: 14px 38px 14px 14px; border: 1.5px solid var(--border);
+      border-radius: var(--r-md); cursor: pointer; background: var(--card); display: flex; align-items: flex-start;
+      gap: 10px; text-align: left; font-family: var(--sans); user-select: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .tile:hover { border-color: var(--gold); box-shadow: var(--shadow-hover); }
+    .tile.selected { border-color: var(--gold); background: var(--gold-tint); box-shadow: 0 0 0 1px var(--gold); }
+    .tile.discuss-tile { border-style: dashed; background: rgba(248, 247, 242, 0.85); }
+    .tile.discuss-tile.selected { border-style: solid; background: var(--gold-tint); }
+    .t-icon { font-size: 1.15rem; line-height: 1.3; flex-shrink: 0; }
+    .t-body { flex: 1; min-width: 0; }
+    .t-title { display: block; font-size: 0.9rem; font-weight: 600; color: var(--navy); line-height: 1.45; margin-bottom: 4px; }
+    .t-sub { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.48; }
+    .t-badge { display: inline-block; margin-top: 6px; background: var(--navy); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: var(--r-full); }
+    .t-badge.gold { background: var(--bronze); }
+    .t-check {
+      position: absolute; top: 13px; right: 12px; width: 20px; height: 20px; border-radius: 6px;
+      border: 1.5px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center;
+    }
+    .tile.is-single .t-check { border-radius: 50%; }
+    .tile.selected .t-check { background: var(--navy); border-color: var(--navy); }
+    .ot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .ot-label { font-size: 0.8rem; font-weight: 700; color: var(--navy); }
+    .ot-lang { font-size: 0.74rem; font-weight: 600; color: var(--bronze); }
+    .ot {
+      width: 100%; min-height: 98px; padding: 11px 13px; border: 1.5px solid var(--border);
+      border-radius: var(--r-md); font-family: var(--sans); font-size: 0.92rem; color: var(--text);
+      background: var(--bg); outline: none; resize: vertical; line-height: 1.6;
+    }
+    .ot:focus { border-color: var(--gold); background: #fff; }
+    .person-alert {
+      display: none; background: var(--warn-bg); border: 1.5px solid var(--warn-border);
+      color: var(--warn); border-radius: var(--r-md); padding: 10px 14px; font-size: 0.84rem;
+      font-weight: 600; margin-bottom: 14px;
+    }
+    .person-alert.show { display: block; }
+    footer.nav {
+      position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(248, 247, 242, 0.97);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--border); z-index: 150;
+    }
+    .nav-inner { max-width: 760px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .btn-group { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
+      padding: 10px 20px; border-radius: var(--r-md); font-family: var(--sans); font-size: 0.9rem;
+      font-weight: 600; cursor: pointer; border: none; outline: none;
+    }
+    .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(18, 41, 74, 0.16); }
+    .btn-secondary { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-skip { background: transparent; color: var(--muted); font-size: 0.84rem; padding: 10px 12px; }
+    .verify-box {
+      border-radius: var(--r-md); padding: 13px 15px; font-size: 0.86rem; font-weight: 600;
+      margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .verify-box.checking { background: var(--navy-tint); border: 1px solid var(--navy-border); color: var(--navy); }
+    .verify-box.verified { background: var(--success-bg); border: 1.5px solid rgba(30, 126, 78, 0.35); color: var(--success); }
+    .verify-box.warning { background: var(--warn-bg); border: 1.5px solid var(--warn-border); color: var(--warn); }
+    .done-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .btn-wa {
+      background: #1b9e4b; color: #fff; min-height: 44px; padding: 10px 18px; border-radius: var(--r-md);
+      font-family: var(--sans); font-size: 0.88rem; font-weight: 600; cursor: pointer; border: none;
+    }
+    .btn-retry {
+      background: var(--navy); color: #fff; min-height: 36px; padding: 6px 14px; border-radius: var(--r-full);
+      font-family: var(--sans); font-size: 0.78rem; font-weight: 600; cursor: pointer; border: none;
+    }
+    .summary-list { display: flex; flex-direction: column; gap: 10px; }
+    .s-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .s-body { flex: 1; min-width: 0; }
+    .s-q { font-size: 0.74rem; font-weight: 700; color: var(--bronze); margin-bottom: 3px; }
+    .s-qtitle { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; line-height: 1.45; }
+    .s-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .s-tag { background: #fff; border: 1px solid var(--navy-border); border-radius: 6px; padding: 4px 9px; font-size: 0.8rem; font-weight: 500; color: var(--navy); }
+    .s-note { font-size: 0.84rem; color: var(--muted); margin-top: 6px; white-space: pre-wrap; line-height: 1.5; }
+    .s-edit { background: transparent; border: none; color: var(--bronze); font-family: var(--sans); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 8px; }
+  </style>
+</head>
+<body>
+
+<div id="configWarningBanner" class="banner">
+  ⚠️ സെർവർ Webhook കണക്ട് ചെയ്തിട്ടില്ല. ഉത്തരങ്ങൾ ഫോണിലും WhatsApp വഴിയും സൂക്ഷിച്ചിട്ടുണ്ട്.
+</div>
+<div id="offlineBanner" class="banner">
+  ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല. ഉത്തരങ്ങൾ ഈ ഫോണിൽ സേവ് ചെയ്തിട്ടുണ്ട് — ഓൺലൈനാകുമ്പോൾ തനിയെ സിങ്ക് ആകും.
+</div>
+
+<div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+
+<header class="site-header">
+  <div class="h-top">
+    <div class="brand">
+      <span class="mark">C⚡E</span>
+      <div>
+        <div class="brand-name">CARBON ELECTRICAL</div>
+        <div class="brand-sub">റൗണ്ട് 2 · ഓപ്പറേഷൻസ് പ്ലാനിംഗ്</div>
+      </div>
+    </div>
+    <div class="h-meta">
+      <span class="client-pill" id="clientPill">ഹാരിസിനായി (റൗണ്ട് 2)</span>
+      <div class="save-ind" id="saveInd">
+        <span class="save-dot"></span>
+        <span id="saveTxt">തയ്യാറാണ്</span>
+      </div>
+    </div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label" id="progLabel">പ്രാരംഭ വിവരങ്ങൾ</div>
+    <div class="session-tag" id="sessionTag">Ref: വ്യക്തിയെ തിരഞ്ഞെടുക്കുക</div>
+  </div>
+</header>
+
+<main id="mainHost">
+  <div class="recovery-banner" id="recoveryBanner">✓ നിങ്ങൾ നേരത്തെ നൽകിയ റൗണ്ട് 2 ഉത്തരങ്ങൾ തിരികെ ലഭിച്ചു.</div>
+
+  <div class="screen active" id="screen-0">
+    <section class="card">
+      <div class="scope-pill">✓ Phase 1 തീരുമാനങ്ങളുടെ തുടർച്ച (Round 2)</div>
+      <h1 class="intro-title">ചെറിയ ഓർഡറുകളും ഡെലിവറിയും കടയിലെ പ്രവർത്തന രീതിയും ഉറപ്പിക്കാം</h1>
+      <p class="intro-desc" id="introGreeting">
+        ആദ്യ റൗണ്ടിൽ നിങ്ങൾ നൽകിയ ഉത്തരങ്ങൾ പ്രകാരം താഴെ പറയുന്ന കാര്യങ്ങൾ ഇതിനോടകം തീരുമാനമായിട്ടുണ്ട്:
+      </p>
+      <div class="settled-strip">
+        <span class="settled-chip">✓ പ്രധാന സാധനങ്ങൾ വെച്ച് തുടങ്ങാം</span>
+        <span class="settled-chip">✓ Box / Coil-ന് ഡിസ്കൗണ്ട്</span>
+        <span class="settled-chip">✓ ചെറിയ ഓർഡറുകളും സ്വീകരിക്കും</span>
+        <span class="settled-chip">✓ Wireman / Supervisor ലൈസൻസ് നിർബന്ധം</span>
+      </div>
+      <div class="example-box">
+        <div class="example-tag">⚡ ഉദാഹരണത്തിലൂടെ ചിന്തിക്കാം (ചുങ്കത്തറ കടയിൽ നിന്ന്)</div>
+        <div class="example-text">
+          “ഹാരിസ്, പുതുതായി അപ്രൂവ് ചെയ്ത ഒരു ഇലക്ട്രീഷ്യൻ നാളെ രാവിലെ സൈറ്റിലേക്ക് <strong>ഒരു ബോക്സ് സ്വിച്ചുകൾ</strong> ഡെലിവറി ചെയ്യാൻ ഓർഡർ ചെയ്യുന്നു. ആ സ്ഥലത്തേക്ക് ഡെലിവറി ഉണ്ടോ, എത്ര രൂപ ചാർജ് വരും, പണം എങ്ങനെ വാങ്ങും, എപ്പോൾ എത്തുമെന്ന് ഉറപ്പുനൽകും?”
+        </div>
+      </div>
+      <div class="intro-meta">
+        <span>ആകെ ചോദ്യങ്ങൾ: <strong>8</strong></span>
+        <span>വേണ്ട സമയം: <strong>3–4 മിനിറ്റ്</strong></span>
+        <span>സേവിംഗ്: <strong>ഓരോ ടാപ്പിലും തനിയെ സേവ് ആകും</strong></span>
+      </div>
+      <div class="tiles-head">ആരാണ് ഉത്തരങ്ങൾ നൽകുന്നത്?</div>
+      <div class="tiles-grid" style="margin-bottom:14px;">
+        <button type="button" class="tile is-single" id="profile_haris" onclick="selectProfile('haris')">
+          <span class="t-icon">👤</span>
+          <span class="t-body">
+            <span class="t-title">ഹാരിസ് (Haris)</span>
+            <span class="t-sub">Carbon Electrical — ഉടമ / പങ്കാളി</span>
+          </span>
+          <span class="t-check"></span>
+        </button>
+        <button type="button" class="tile is-single" id="profile_sulfi" onclick="selectProfile('sulfi')">
+          <span class="t-icon">👤</span>
+          <span class="t-body">
+            <span class="t-title">സുൽഫി (Sulfi)</span>
+            <span class="t-sub">Carbon Electrical — ഉടമ / പങ്കാളി</span>
+          </span>
+          <span class="t-check"></span>
+        </button>
+      </div>
+      <div class="person-alert" id="pickWarning">
+        ⚠️ തുടരുന്നതിന് മുമ്പ് മുകളിൽ നിന്ന് <strong>ഹാരിസ്</strong> അല്ലെങ്കിൽ <strong>സുൽഫി</strong> തിരഞ്ഞെടുക്കുക.
+      </div>
+      <div id="nameWrap" style="display:none;">
+        <label class="field-label" for="nameIn">പേര് / സ്ഥാപനത്തിന്റെ പേര്</label>
+        <input class="name-input" id="nameIn" placeholder="ഹാരിസ് — Carbon Electrical" oninput="handleNameInput(this.value)">
+      </div>
+    </section>
+  </div>
+
+  <div class="screen" id="screen-done">
+    <section class="card">
+      <div class="scope-pill">✓ റൗണ്ട് 2 പൂർത്തിയായി</div>
+      <h1 class="intro-title" id="doneTitle">നന്ദി ഹാരിസ്! റൗണ്ട് 2 ഉത്തരങ്ങൾ ലഭിച്ചു</h1>
+      <p class="intro-desc">താഴെ നിങ്ങൾ നൽകിയ വിവരങ്ങൾ പരിശോധിക്കാം. ഏതെങ്കിലും ചോദ്യം തിരുത്തണമെങ്കിൽ "തിരുത്തുക" അമർത്താം.</p>
+      <div class="verify-box checking" id="verifyBox">
+        <span id="verifyText">ഉത്തരങ്ങൾ Google Sheet-ൽ സേവ് ചെയ്ത് പരിശോധിക്കുന്നു...</span>
+        <button type="button" class="btn-retry" id="btnRetryVerify" style="display:none;" onclick="verifySavedOnServer()">വീണ്ടും ശ്രമിക്കുക</button>
+      </div>
+      <div class="done-actions">
+        <button type="button" class="btn-wa" onclick="shareWhatsApp()">WhatsApp വഴി ഉത്തരങ്ങൾ അയയ്ക്കുക</button>
+        <button type="button" class="btn btn-secondary" onclick="goToStep(1, true)">ആദ്യം മുതൽ പരിശോധിക്കുക</button>
+      </div>
+      <div style="margin-bottom:18px;">
+        <label class="field-label" for="finalNoteIn">മറ്റെന്തെങ്കിലും പ്രത്യേക കാര്യങ്ങൾ ചേർക്കാനുണ്ടോ? (നിർബന്ധമില്ല)</label>
+        <textarea class="ot" id="finalNoteIn" rows="2" placeholder="കടയിലെ സ്റ്റാഫിന്റെ പേരോ, പ്രത്യേക നിബന്ധനകളോ ഇവിടെ എഴുതാം..." oninput="handleFinalNote(this.value)"></textarea>
+      </div>
+      <div class="summary-list" id="summaryList"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="nav" id="navBar">
+  <div class="nav-inner">
+    <div class="btn-group">
+      <button type="button" class="btn btn-secondary" id="btnBack" style="display:none;" onclick="prevStep()">← പിന്നോട്ട്</button>
+      <button type="button" class="btn btn-skip" id="btnSkip" style="display:none;" onclick="skipStep()">ഒഴിവാക്കുക</button>
+    </div>
+    <button type="button" class="btn btn-primary" id="btnNext" onclick="nextStep()">ആരംഭിക്കുക →</button>
+  </div>
+</footer>
+
+<script>
+const CONFIG = {
+  WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbzLW0hx1r0Q2MJL0sDCH5d9SeyTeb3qszsn-iwGN1VC0-TtDzLXqWxlZKOR2wDVDsXLjQ/exec",
+  SHARED_TOKEN: "ce_haris_discovery_2026",
+  QUESTIONNAIRE_KIND: "round2",
+  TOTAL_QUESTIONS: 8,
+  STORAGE_PREFIX: "carbon_r2_q_"
+};
+
+const PROFILES = {
+  haris: {
+    key: "haris",
+    sessionId: "haris_carbon_r2",
+    shortName: "ഹാരിസ്",
+    displayName: "ഹാരിസ് (Carbon Electrical)",
+    badgeText: "ഹാരിസിനായി · റൗണ്ട് 2"
+  },
+  sulfi: {
+    key: "sulfi",
+    sessionId: "sulfi_carbon_r2",
+    shortName: "സുൽഫി",
+    displayName: "സുൽഫി (Carbon Electrical)",
+    badgeText: "സുൽഫിക്കായി · റൗണ്ട് 2"
+  }
+};
+
+const QUESTIONS = [
+  {
+    id: 1,
+    shortTitle: "ഡെലിവറി ഏരിയ & ചാർജുകൾ",
+    title: "ആദ്യ മാസത്തിൽ ചുങ്കത്തറയിൽ നിന്ന് ഏതൊക്കെ ടൗണുകളിലേക്കും PIN കോഡുകളിലേക്കും ഡെലിവറി ചെയ്യാം?",
+    stats: [{ t: "ചുങ്കത്തറയിൽ നിന്ന്" }, { t: "ഫ്രീ ഡെലിവറി പരിധി & PVC പൈപ്പ്", alert: true }],
+    ctx: "പുതുതായി അപ്രൂവ് ചെയ്ത ഒരു ഇലക്ട്രീഷ്യൻ ഡെലിവറി ഓർഡർ ചെയ്താൽ, ആ സ്ഥലം നമ്മുടെ പരിധിയിലാണോ എന്ന് വെബ്സൈറ്റ് നോക്കണം. കൂടാതെ എത്ര രൂപയ്ക്ക് മുകളിൽ ഫ്രീ ഡെലിവറി നൽകുമെന്നും, അതിൽ താഴെ എത്ര രൂപ ചാർജ് ഈടാക്കുമെന്നും, <strong>നീളമുള്ള PVC പൈപ്പുകൾക്കും</strong> ഇതേ നിരക്ക് ബാധകമാണോ എന്നും വ്യക്തമാക്കുക.",
+    head: "അനുയോജ്യമായവ തിരഞ്ഞെടുത്ത് താഴെ സ്ഥലങ്ങളും തുകയും എഴുതുക",
+    multi: true,
+    noteLabel: "ടൗണുകൾ / PIN കോഡുകൾ, ഫ്രീ ഡെലിവറി തുക (₹), താഴെയുള്ള ചാർജ് (₹), PVC പൈപ്പ് നിബന്ധന എന്നിവ ഇവിടെ എഴുതുക:",
+    ph: "ഉദാ: ചുങ്കത്തറ, എടക്കര, നിലമ്പൂർ (679334, 679331...) · ₹3000 മുകളിൽ ഫ്രീ, താഴെ ₹100 · നീളമുള്ള PVC പൈപ്പിന് ഓട്ടോ ചാർജ് പ്രത്യേകം...",
+    options: [
+      { id: "chungathara_15km", ic: "📍", title: "ചുങ്കത്തറ ചുറ്റളവിലെ പ്രധാന ടൗണുകൾ (10–15 km വരെ)", sub: "ചുങ്കത്തറ, എടക്കര, നിലമ്പൂർ, മൂത്തേടം, വഴിക്കടവ് തുടങ്ങിയ അടുത്തുള്ള പ്രദേശങ്ങൾ", badge: "പ്രധാന ഏരിയ", badgeGold: true },
+      { id: "pincode_allowlist", ic: "📮", title: "നിശ്ചിത PIN കോഡുകൾ വഴി മാത്രം ഡെലിവറി അനുവദിക്കുക", sub: "സൈറ്റിൽ കസ്റ്റമർ PIN കോഡ് അടിക്കുമ്പോൾ ഡെലിവറി ഉണ്ടോ എന്ന് ഉടൻ കാണിക്കും" },
+      { id: "pvc_pipes_special", ic: "📏", title: "നീളമുള്ള PVC പൈപ്പുകൾക്ക് സാധാരണ ചാർജ് പോരാ — പ്രത്യേകം വാഹന/ഓട്ടോ ചാർജ് വേണം", sub: "ബോക്സ് സാധനങ്ങളുടെ കൂടെ പൈപ്പ് കൊണ്ടുപോകാൻ പറ്റില്ലാത്തതിനാൽ" },
+      { id: "pvc_pickup_only", ic: "🏬", title: "നീളമുള്ള PVC പൈപ്പുകൾ കടയിൽ വന്ന് (Shop Pickup) എടുക്കണം", sub: "ഡെലിവറി ഓർഡറുകളിൽ നീളം കൂടിയ പൈപ്പുകൾ ഒഴിവാക്കാം" },
+      { id: "pvc_same_rule", ic: "✅", title: "PVC പൈപ്പുകൾക്കും അതേ ഡെലിവറി ചാർജ് നിയമം മതി", sub: "വാഹനം പോകുന്ന റൂട്ടിൽ എല്ലാം ഒരുമിച്ച് എത്തിക്കാം" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് PIN കോഡുകളും തുകയും ഉറപ്പിക്കാം", sub: "വിളിച്ച് കൃത്യമായ ടൗൺ ലിസ്റ്റും നിരക്കും നൽകാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 2,
+    shortTitle: "ആദ്യ ഓർഡർ പേയ്‌മെന്റ് & COD",
+    title: "നിങ്ങളിൽ നിന്ന് മുൻപ് വാങ്ങിയിട്ടില്ലാത്ത, പുതുതായി അപ്രൂവ് ചെയ്ത ഇലക്ട്രീഷ്യൻ ഡെലിവറി ഓർഡർ ചെയ്താൽ പണം എങ്ങനെ വാങ്ങണം?",
+    stats: [{ t: "ആദ്യ ഓർഡർ സുരക്ഷ" }, { t: "ആർക്ക് COD? / പരമാവധി പരിധി", alert: true }],
+    ctx: "പുതിയൊരു ഇലക്ട്രീഷ്യൻ ആദ്യമായി ഡെലിവറി ഓർഡർ നൽകുമ്പോൾ പണം എങ്ങനെ ശേഖരിക്കണം? ഒരാൾക്ക് <strong>Cash on Delivery (COD)</strong> അർഹതയുണ്ടോ എന്ന് ആരാണ് തീരുമാനിക്കുന്നത്, കൂടാതെ ഒരു COD ഓർഡറിന് പരമാവധി തുക പരിധി (Max Limit) ഉണ്ടോ?",
+    head: "പേയ്‌മെന്റ് നിബന്ധനകൾ തിരഞ്ഞെടുക്കുക",
+    multi: true,
+    noteLabel: "COD ആർക്കൊക്കെ, ആരാണ് അനുവദിക്കുക (ഹാരിസ്/സുൽഫി?), പരമാവധി COD പരിധി (₹) എന്നിവ ഇവിടെ എഴുതുക:",
+    ph: "ഉദാ: ആദ്യ 2 ഓർഡറുകൾക്ക് മുൻകൂർ GPay/UPI വേണം · ഹാരിസ് അപ്രൂവ് ചെയ്തവർക്ക് മാത്രം ₹5,000 വരെ COD...",
+    options: [
+      { id: "first_order_prepaid", ic: "📲", title: "ആദ്യ ഓർഡറുകൾക്ക് സാധനം അയക്കും മുൻപ് 100% UPI / GPay / Bank Transfer നിർബന്ധം", sub: "ഓർഡർ പാക്ക് ചെയ്ത് ബിൽ അയച്ച ശേഷം പണം വന്നിട്ടേ ഡെലിവറി വിടൂ", badge: "ഏറ്റവും സുരക്ഷിതം", badgeGold: true },
+      { id: "partial_advance", ic: "💵", title: "ആദ്യ ഓർഡറിൽ ചെറിയൊരു അഡ്വാൻസ് വാങ്ങി ബാക്കി ഡെലിവറി സമയത്ത്", sub: "ക്യാൻസലേഷൻ ഒഴിവാക്കാൻ 20%–50% അഡ്വാൻസ് വാങ്ങാം" },
+      { id: "owner_unlocks_cod", ic: "🔓", title: "2–3 തവണ കൃത്യമായി വാങ്ങിയ ശേഷം ഉടമ (ഹാരിസ്/സുൽഫി) COD ഓൺ ആക്കിക്കൊടുക്കും", sub: "Admin പാനലിൽ ഓരോ ഇലക്ട്രീഷ്യനും 'Trusted COD' ബട്ടൺ വെക്കാം" },
+      { id: "cod_order_cap", ic: "🛡️", title: "COD-യ്ക്ക് ഒരു ഓർഡറിൽ പരമാവധി തുക പരിധി (Max Limit) വെക്കണം", sub: "വലിയ തുകയ്ക്കുള്ള ഓർഡറുകൾക്ക് മുൻകൂർ പണം തന്നെ വേണം" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "വിശ്വസ്തരായവരുടെ ലിസ്റ്റും പരിധിയും നേരിട്ട് പറയാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 3,
+    shortTitle: "Day-1 സ്റ്റോക്ക് & ബൾക്ക് വില",
+    title: "ആദ്യ ദിവസം മുതൽ കടയിൽ എപ്പോഴും സ്റ്റോക്ക് ഉറപ്പുള്ള സാധനങ്ങൾ ഏതൊക്കെയാണ്? വയറും സ്വിച്ചും എങ്ങനെ വിൽക്കാം?",
+    stats: [{ t: "Day-1 ഉറപ്പുള്ള സ്റ്റോക്ക്" }, { t: "വയർ (m vs Coil) & സ്വിച്ച് ബോക്സ്" }],
+    ctx: "ഉദാഹരണത്തിന്: <strong>വയർ</strong> മീറ്റർ കണക്കിന് മുറിച്ചു കൊടുക്കുമോ അതോ <strong>കോയിൽ (Coil)</strong> ആയി മാത്രമോ? <strong>സ്വിച്ചുകൾക്ക്</strong> ഒരു ബോക്സിൽ എത്ര പീസ് ആണ്, എത്ര എണ്ണം/ബോക്സ് മുതലാണ് കുറഞ്ഞ ഹോൾസെയിൽ വില തുടങ്ങേണ്ടത്?",
+    head: "വില്പന രീതി തിരഞ്ഞെടുത്ത് താഴെ കൃത്യമായ അളവുകൾ എഴുതുക",
+    multi: true,
+    noteLabel: "Day-1 പ്രധാന സ്റ്റോക്ക്, ഒരു സ്വിച്ച് ബോക്സിലെ പീസ് എണ്ണം (ഉദാ: 10/20 pcs), കുറഞ്ഞ വില തുടങ്ങുന്ന അളവ് എന്നിവ എഴുതുക:",
+    ph: "ഉദാ: Finolex/Polycab വയർ 90m Coil മാത്രം (അല്ലെങ്കിൽ മീറ്ററും) · സ്വിച്ച് 1 ബോക്സ് = 20 pcs · 1 ബോക്സ്/3 കോയിൽ മുതൽ ബൾക്ക് വില...",
+    options: [
+      { id: "wire_coil_only", ic: "➰", title: "വയർ പൂർണ്ണ കോയിൽ (90m Coil) ആയി മാത്രമേ ഓൺലൈൻ ഓർഡർ എടുക്കൂ", sub: "മീറ്റർ കണക്കിന് മുറിച്ചു നൽകുന്നത് കടയിൽ നേരിട്ട് മാത്രം" },
+      { id: "wire_meter_allowed", ic: "📐", title: "വയർ ആവശ്യമെങ്കിൽ മീറ്റർ കണക്കിനും ഓൺലൈനിൽ ഓർഡർ ചെയ്യാം", sub: "മിനിമം ഇത്ര മീറ്റർ എന്ന് പരിധി വെക്കണമെങ്കിൽ താഴെ എഴുതാം" },
+      { id: "switch_piece_and_box", ic: "🔌", title: "സ്വിച്ചുകൾ പീസ് ആയും, ഒരു മുഴുവൻ ബോക്സ് ആകുമ്പോൾ കുറഞ്ഞ വിലയിലും നൽകാം", sub: "ചെറിയ ഓർഡറുകൾക്കും വലിയ വർക്കുകൾക്കും വെവ്വേറെ വില കാണിക്കും", badge: "ശുപാർശ ചെയ്യുന്നത്", badgeGold: true },
+      { id: "main_categories_day1", ic: "⚡", title: "സ്വിച്ച്, വയർ/കേബിൾ, MCB, ഫാൻ, LED ബൾബ്/ട്യൂബ്, പൈപ്പ് & ഫിറ്റിംഗ്സ് Day-1-ൽ റെഡിയാണ്", sub: "കടയിൽ എപ്പോഴും ഉള്ള ഫാസ്റ്റ്-മൂവിംഗ് സാധനങ്ങൾ ആദ്യം ഇടാം" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് പ്രൊഡക്റ്റ് ലിസ്റ്റും ബോക്സ് വിലയും പറയാം", sub: "സാധനങ്ങളുടെ പട്ടികയും ബൾക്ക് റേറ്റും WhatsApp വഴി തരാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 4,
+    shortTitle: "സ്റ്റോക്ക് കുറഞ്ഞാൽ എന്ത് ചെയ്യും",
+    title: "ഒരാൾ 10 സ്വിച്ചുകൾ ഓർഡർ ചെയ്ത ശേഷം, പാക്ക് ചെയ്യുന്നതിനിടെ കടയിൽ നിന്ന് 2 എണ്ണം വിറ്റുപോയാൽ ജീവനക്കാർ എന്ത് ചെയ്യണം?",
+    stats: [{ t: "കൗണ്ടർ സെയിൽ vs ഓൺലൈൻ" }, { t: "8 എണ്ണം / കാത്തിരിക്കൽ / മറ്റൊരു ബ്രാൻഡ്" }],
+    ctx: "കടയിൽ കൗണ്ടറിലൂടെയും സാധനം വിൽക്കുന്നതിനാൽ, ഓൺലൈൻ ഓർഡർ പാക്ക് ചെയ്യുമ്പോൾ 10-ൽ 8 എണ്ണമേ ബാക്കിയുള്ളൂ എങ്കിൽ സ്റ്റാഫ് എന്ത് നടപടിയാണ് സ്വീകരിക്കേണ്ടത്?",
+    head: "സ്റ്റാഫ് പാലിക്കേണ്ട നിയമം തിരഞ്ഞെടുക്കുക",
+    multi: true,
+    noteLabel: "ഫോണിൽ വിളിച്ചിട്ട് ഇലക്ട്രീഷ്യനെ കിട്ടിയില്ലെങ്കിൽ എന്ത് ചെയ്യണമെന്ന് കൂടി എഴുതാം (നിർബന്ധമില്ല):",
+    ph: "ഉദാ: ഇലക്ട്രീഷ്യൻ സമ്മതിച്ചാൽ മാത്രം Legrand-ന് പകരം Goldmedal വെക്കാം, അല്ലെങ്കിൽ 8 എണ്ണം മാത്രം ബിൽ ചെയ്യാം...",
+    options: [
+      { id: "call_customer_3_choices", ic: "📞", title: "ഉടൻ ഇലക്ട്രീഷ്യനെ വിളിച്ച് ചോദിക്കണം: 8 എണ്ണം ഇപ്പോൾ വേണോ, 10 ആകാൻ കാത്തിരിക്കണോ, അതോ മറ്റൊരു ബ്രാൻഡ് മതിയോ", sub: "കസ്റ്റമറുടെ സമ്മതമില്ലാതെ ഒരു മാറ്റവും വരുത്തില്ല", badge: "ഏറ്റവും നല്ലത്", badgeGold: true },
+      { id: "no_auto_brand_swap", ic: "🚫", title: "കസ്റ്റമർ സമ്മതിക്കാതെ പകരം മറ്റൊരു ബ്രാൻഡ് ഒരിക്കലും പാക്ക് ചെയ്യരുത്", sub: "ഇലക്ട്രീഷ്യൻമാർക്ക് ബ്രാൻഡ് കൃത്യത പ്രധാനമായതിനാൽ" },
+      { id: "dispatch_available_refund", ic: "📦", title: "സമയം തിരക്കാണെങ്കിൽ ഉള്ള 8 എണ്ണം മാത്രം അയച്ച്, ബാക്കി 2-ന്റെ പണം കുറയ്ക്കുക/തിരികെ നൽകുക", sub: "ബാക്കി 2 എണ്ണം പിന്നീട് അല്ലെങ്കിൽ അടുത്ത ഓർഡറിൽ അഡ്ജസ്റ്റ് ചെയ്യാം" },
+      { id: "hold_until_stock", ic: "⏳", title: "മുഴുവൻ 10 എണ്ണവും സ്റ്റോക്ക് വരുന്നതുവരെ (അടുത്ത ദിവസം വരെ) കാത്തിരുന്ന് ഒരുമിച്ച് അയക്കാം", sub: "വലിയ പ്രൊജക്റ്റുകൾക്ക് ഭാഗിക ഡെലിവറി വേണ്ടെങ്കിൽ" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് തീരുമാനിക്കാം", sub: "സ്റ്റാഫിനുള്ള നിർദ്ദേശങ്ങൾ നേരിട്ട് ഉറപ്പിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 5,
+    shortTitle: "ഓർഡർ Cut-off, Pickup & ഡെലിവറി സമയം",
+    title: "ഒരു ഇലക്ട്രീഷ്യന് നാളെ രാവിലെ സൈറ്റിൽ സാധനങ്ങൾ വേണമെങ്കിൽ, ഇന്ന് എത്ര മണിക്ക് മുൻപ് ഓർഡർ ചെയ്യണം?",
+    stats: [{ t: "Order Cut-off Time" }, { t: "Pickup Hours & Delivery Slots" }],
+    ctx: "വെബ്സൈറ്റിൽ ഓരോ ഓർഡറിനും <strong>'ഇത്ര സമയത്തിനുള്ളിൽ കിട്ടും'</strong> എന്ന് കൃത്യമായി എഴുതി കാണിക്കണം. കടയിൽ വന്ന് സാധനം എടുക്കാവുന്ന (Pickup) സമയവും ഡെലിവറി സമയവും വ്യക്തമാക്കുക.",
+    head: "സാധ്യമായ സമയക്രമം തിരഞ്ഞെടുത്ത് താഴെ കൃത്യമായ സമയം എഴുതുക",
+    multi: true,
+    noteLabel: "1) നാളെ രാവിലെ കിട്ടാൻ ഇന്നത്തെ അവസാന സമയം, 2) Shop Pickup സമയം, 3) ഡെലിവറി സമയങ്ങൾ എന്നിവ എഴുതുക:",
+    ph: "ഉദാ: ഇന്ന് വൈകിട്ട് 6:00 PM-ന് മുൻപ് ഓർഡർ ചെയ്താൽ നാളെ രാവിലെ 9–11 AM ഡെലിവറി · കട സമയം: 8:30 AM – 8:00 PM · ഞായർ അവധി...",
+    options: [
+      { id: "cutoff_6pm_next_morning", ic: "🕕", title: "വൈകിട്ട് 5:00 PM / 6:00 PM-ന് മുൻപ് ഓർഡർ ചെയ്താൽ പിറ്റേന്ന് രാവിലെ ഡെലിവറി", sub: "വൈകിട്ട് തന്നെ പാക്ക് ചെയ്ത് വെച്ച് രാവിലെ അയക്കാം", badge: "വ്യക്തമായ ഉറപ്പ്", badgeGold: true },
+      { id: "same_day_afternoon", ic: "☀️", title: "രാവിലെ 11:00 AM-ന് മുൻപ് ഓർഡർ ചെയ്താൽ അതേ ദിവസം ഉച്ചയ്ക്ക്/വൈകിട്ട് ഡെലിവറി", sub: "അടുത്തുള്ള സൈറ്റുകളിലേക്ക് Same-day ഡെലിവറി" },
+      { id: "pickup_within_hour", ic: "🏬", title: "Shop Pickup: കട തുറന്നിരിക്കുന്ന സമയത്ത് 30–60 മിനിറ്റിനുള്ളിൽ പാക്ക് ചെയ്ത് റെഡിയാക്കാം", sub: "ഇലക്ട്രീഷ്യന് വന്ന് ക്യൂ നിൽക്കാതെ സാധനം എടുത്തുകൊണ്ടുപോകാം" },
+      { id: "sunday_closed", ic: "📅", title: "ഞായറാഴ്ച / അവധി ദിവസങ്ങളിൽ ഡെലിവറി ഉണ്ടായിരിക്കില്ല (അടുത്ത പ്രവൃത്തി ദിവസം)", sub: "സൈറ്റിൽ അവധി ദിവസത്തെ അറിയിപ്പ് കാണിക്കും" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് സമയം ഉറപ്പിക്കാം", sub: "കടയിലെ തിരക്കുള്ള സമയം നോക്കി നിശ്ചയിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 6,
+    shortTitle: "കടയിലെ ചുമതലകൾ & മറുപടി സമയം",
+    title: "ഒരു സാധാരണ ദിവസത്തിൽ ലൈസൻസ് ചെക്ക്, ഓർഡർ കൺഫർമേഷൻ, പാക്കിംഗ്, പേയ്‌മെന്റ് ചെക്കിംഗ് എന്നിവ ആരാണ് ചെയ്യുന്നത്?",
+    stats: [{ t: "ചുമതലക്കാരുടെ പേര്" }, { t: "Backup ആൾ & മറുപടി സമയം" }],
+    ctx: "ഓർഡർ വരുമ്പോൾ സ്റ്റാഫിനും ഉടമകൾക്കും തമ്മിൽ ആശയക്കുഴപ്പം ഉണ്ടാകാതിരിക്കാൻ ആരൊക്കെ എന്തൊക്കെ നോക്കുമെന്നും, ആ പ്രധാന ആൾ കടയിൽ ഇല്ലാത്തപ്പോൾ പകരം ആര് നോക്കുമെന്നും, കസ്റ്റമർക്ക് എത്ര സമയത്തിനുള്ളിൽ മറുപടി ലഭിക്കുമെന്നും വ്യക്തമാക്കണം.",
+    head: "ജോലി വിഭജനം തിരഞ്ഞെടുത്ത് താഴെ പേരുകളും സമയവും എഴുതുക",
+    multi: true,
+    noteLabel: "ആരൊക്കെ എന്തൊക്കെ നോക്കും? (ലൈസൻസ് / പേയ്‌മെന്റ് / പാക്കിംഗ്), ആൾ ഇല്ലാത്തപ്പോൾ ആര് നോക്കും, എത്ര മിനിറ്റിനുള്ളിൽ മറുപടി?",
+    ph: "ഉദാ: ലൈസൻസ് & പേയ്‌മെന്റ്: ഹാരിസ് (ഇല്ലാത്തപ്പോൾ സുൽഫി) · പാക്കിംഗ്: കടയിലെ സ്റ്റാഫ് · മറുപടി സമയം: 15–30 മിനിറ്റിനുള്ളിൽ...",
+    options: [
+      { id: "owners_approve_staff_pack", ic: "👥", title: "ലൈസൻസും പേയ്‌മെന്റും ഉടമ (ഹാരിസ്/സുൽഫി) നോക്കും — സ്റ്റാഫ് പാക്ക് ചെയ്യും", sub: "സാമ്പത്തികവും അപ്രൂവലും ഉടമയുടെ നിയന്ത്രണത്തിൽ ഇരിക്കും", badge: "ശുപാർശ ചെയ്യുന്നത്", badgeGold: true },
+      { id: "one_person_all_small", ic: "📱", title: "തുടക്കത്തിൽ ഒരാൾ തന്നെ എല്ലാം നോക്കും, മറ്റൊരാൾ Backup ആയിരിക്കും", sub: "ഇലക്ട്രീഷ്യൻ രജിസ്റ്റർ ചെയ്താലും ഓർഡർ വന്നാലും രണ്ടുപേർക്കും അലേർട്ട് വരാം" },
+      { id: "fast_15_30min_reply", ic: "⏱️", title: "കട തുറന്ന സമയത്ത് 15–30 മിനിറ്റിനുള്ളിൽ ഓർഡറിനും ലൈസൻസിനും മറുപടി നൽകാം", sub: "വൈകിട്ടുള്ള ഓർഡറുകൾക്ക് പിറ്റേന്ന് രാവിലെ 9:30 AM-നകം മറുപടി" },
+      { id: "need_staff_login", ic: "🔑", title: "പാക്കിംഗ് സ്റ്റാഫിന് വില മാറ്റാൻ പറ്റാത്ത, 'Packed/Ready' മാത്രം അടിക്കാവുന്ന ലോഗിൻ വേണം", sub: "Admin പാനലിൽ Staff റോൾ പ്രത്യേകം കൊടുക്കാം" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് പേരുകളും ചുമതലകളും നൽകാം", sub: "കടയിലെ ടീമുമായി സംസാരിച്ച് ഉറപ്പിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 7,
+    shortTitle: "ഓർഡർ മാറ്റങ്ങൾ & ക്യാൻസലേഷൻ",
+    title: "ഒരു ഇലക്ട്രീഷ്യന് എപ്പോൾ വരെയാണ് ഓർഡറിൽ മാറ്റം വരുത്താനോ ക്യാൻസൽ ചെയ്യാനോ സാധിക്കുക?",
+    stats: [{ t: "വയർ മുറിച്ചാൽ?" }, { t: "അയച്ച ശേഷം / പണം അടച്ച Pickup" }],
+    ctx: "ഈ മൂന്ന് സാഹചര്യങ്ങളിൽ നിങ്ങളുടെ നിയമം എന്താണ്? <br>1) <strong>വയർ മുറിച്ചു കഴിഞ്ഞാൽ</strong> മാറ്റാൻ പറ്റുമോ? <br>2) <strong>സാധനം കടയിൽ നിന്ന് ഡെലിവറിക്ക് വിട്ടാൽ</strong> ക്യാൻസൽ ചെയ്യാമോ? <br>3) <strong>Pickup ഓർഡറിന് പണം അടച്ച ശേഷം</strong> ക്യാൻസൽ ചെയ്താൽ എന്ത് ചെയ്യും?",
+    head: "ക്യാൻസലേഷൻ നിയമങ്ങൾ തിരഞ്ഞെടുക്കുക",
+    multi: true,
+    noteLabel: "പണം അടച്ച Pickup ഓർഡർ ക്യാൻസൽ ചെയ്താൽ പണം തിരികെ (Refund) നൽകുമോ അതോ അടുത്ത ബില്ലിൽ അഡ്ജസ്റ്റ് ചെയ്യുമോ?",
+    ph: "ഉദാ: പാക്ക് ചെയ്യും മുൻപ് മാറ്റാം · വയർ മുറിച്ചാൽ ക്യാൻസൽ ഇല്ല · പണം അടച്ച Pickup ക്യാൻസൽ ചെയ്താൽ അടുത്ത ഓർഡറിൽ അഡ്ജസ്റ്റ് (അല്ലെങ്കിൽ UPI റിട്ടേൺ)...",
+    options: [
+      { id: "cancel_before_packed", ic: "✏️", title: "കടയിൽ 'Packed' ആകുന്നതിന് മുൻപ് വരെ മാത്രമേ മാറ്റമോ ക്യാൻസലോ അനുവദിക്കൂ", sub: "പാക്ക് ചെയ്ത് ബിൽ എടുത്താൽ മാറ്റാൻ കടയിൽ വിളിക്കേണ്ടി വരും", badge: "വ്യക്തമായ നിയമം", badgeGold: true },
+      { id: "no_cancel_wire_cut", ic: "✂️", title: "വയറോ കേബിളോ ആവശ്യപ്രകാരം മീറ്റർ കണക്കിന് മുറിച്ചു കഴിഞ്ഞാൽ പിന്നെ ക്യാൻസൽ പറ്റില്ല", sub: "മുറിച്ച വയർ തിരികെ എടുക്കാൻ കഴിയാത്തതിനാൽ" },
+      { id: "dispatched_charge_deduct", ic: "🚚", title: "സാധനം കടയിൽ നിന്ന് പുറപ്പെട്ട ശേഷം ക്യാൻസൽ ചെയ്താൽ ഡെലിവറി ചാർജ് കസ്റ്റമർ വഹിക്കണം", sub: "വണ്ടിക്കൂലി മാത്രം കുറച്ചേ തുക തിരികെ നൽകൂ" },
+      { id: "paid_pickup_credit_or_refund", ic: "🔁", title: "പണം അടച്ച Pickup പാക്ക് ചെയ്തിട്ടില്ലെങ്കിൽ ക്യാൻസൽ ചെയ്യാം (Refund അല്ലെങ്കിൽ അടുത്ത ബില്ലിൽ അഡ്ജസ്റ്റ്)", sub: "താഴെ കുറിപ്പിൽ Refund ആണോ Credit ആണോ എന്ന് വ്യക്തമാക്കാം" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് നിബന്ധനകൾ തീരുമാനിക്കാം", sub: "വെബ്സൈറ്റിൽ എഴുതേണ്ട Terms ഒരുമിച്ച് ഉറപ്പിക്കാം", isDiscuss: true }
+    ]
+  },
+  {
+    id: 8,
+    shortTitle: "ഡാമേജ് റിട്ടേൺ & വാറന്റി ക്ലെയിം",
+    title: "ഒരു ഫാൻ പൊട്ടിയതോ കേടുപാടുകളോടെയോ ആണ് എത്തുന്നതെങ്കിൽ എന്ത് ചെയ്യണം? ഒരു മാസം കഴിഞ്ഞ് കേടായാൽ വാറന്റി ആര് നോക്കും?",
+    stats: [{ t: "ഡാമേജ് അറിയിക്കേണ്ട സമയം" }, { t: "1 മാസം കഴിഞ്ഞുള്ള വാറന്റി", alert: true }],
+    ctx: "സാധനം കിട്ടുമ്പോൾ തന്നെ കേടുപാടുണ്ടെങ്കിൽ <strong>ആരെ വിളിക്കണം</strong>, എത്ര സമയത്തിനകം അറിയിക്കണം, തിരിച്ചെടുത്ത് പുതിയത് കൊടുക്കാൻ വരുന്ന <strong>വണ്ടിക്കൂലി ആര് കൊടുക്കും</strong>? കൂടാതെ, ഉപയോഗിച്ച് 1 മാസം കഴിഞ്ഞ് ഫാനോ ബൾബോ കേടായാൽ <strong>Carbon കട നേരിട്ട് മാറ്റി/ശരിയാക്കി കൊടുക്കുമോ</strong> അതോ കമ്പനി സർവീസ് സെന്ററിലേക്ക് വിടുമോ?",
+    head: "റിട്ടേൺ & വാറന്റി രീതി തിരഞ്ഞെടുത്ത് താഴെ വിശദാംശങ്ങൾ എഴുതുക",
+    multi: true,
+    noteLabel: "ഡാമേജ് അറിയിക്കാൻ ആരുടെ നമ്പർ? എത്ര മണിക്കൂർ പരിധി? ഫാൻ/LED 1 മാസം കഴിഞ്ഞ് കേടായാൽ Carbon ആണോ Brand ആണോ?",
+    ph: "ഉദാ: അന്നുതന്നെ / 24 മണിക്കൂറിനകം ഫോട്ടോ അയക്കണം · ഡെലിവറി ഡാമേജ് ആണെങ്കിൽ Carbon ചെലവിൽ മാറ്റി കൊടുക്കും · 1 മാസം കഴിഞ്ഞാൽ ബിൽ വെച്ച് കമ്പനി സർവീസ് (അല്ലെങ്കിൽ കട വഴി)...",
+    options: [
+      { id: "report_same_day_24h", ic: "📸", title: "ഡാമേജ് ഉണ്ടെങ്കിൽ സാധനം കിട്ടിയ അന്നുതന്നെ (അല്ലെങ്കിൽ 24 മണിക്കൂറിനകം) ഫോട്ടോ സഹിതം വിളിച്ചറിയിക്കണം", sub: "വൈകി പറയുന്ന ഫിസിക്കൽ ഡാമേജുകൾ സ്വീകരിക്കാൻ പ്രയാസമായിരിക്കും", badge: "പ്രധാന നിയമം", badgeGold: true },
+      { id: "carbon_covers_transit_damage", ic: "🔄", title: "ഡെലിവറിയിൽ കേടുപാട് പറ്റിയതാണെങ്കിൽ തിരിച്ചെടുക്കാനും പുതിയത് എത്തിക്കാനുമുള്ള ചെലവ് Carbon വഹിക്കും", sub: "കസ്റ്റമർക്ക് അധിക ചെലവില്ലാതെ മാറ്റി നൽകും" },
+      { id: "warranty_via_brand_service", ic: "🏭", title: "1 മാസം കഴിഞ്ഞ് കേടായാൽ Carbon നൽകിയ ബിൽ ഉപയോഗിച്ച് കമ്പനി (Brand) വാറന്റി സർവീസ് സെന്റർ വഴി ക്ലെയിം ചെയ്യണം", sub: "കമ്പനി ടോൾ-ഫ്രീ നമ്പറും ബില്ലും സൈറ്റിൽ ലഭ്യമാക്കാം" },
+      { id: "warranty_via_carbon_shop", ic: "🛠️", title: "1 മാസം കഴിഞ്ഞ് കേടായാലും Carbon കടയിൽ കൊണ്ടുവന്നാൽ നമ്മൾ വഴി കമ്പനിയിൽ കൊടുത്ത് മാറ്റി/നന്നാക്കി കൊടുക്കും", sub: "LED ബൾബ് പോലെ കൗണ്ടർ റീപ്ലേസ്‌മെന്റ് ഉള്ളവ കടയിൽ നിന്ന് മാറ്റി നൽകാം" },
+      { id: "discuss", ic: "💬", title: "നേരിട്ട് സംസാരിച്ച് വാറന്റി നിബന്ധനകൾ ഉറപ്പിക്കാം", sub: "ബ്രാൻഡ് അനുസരിച്ച് വാറന്റി രീതി വിശദമായി സംസാരിക്കാം", isDiscuss: true }
+    ]
+  }
+];
+
+let state = { sessionId: "", profileKey: null, respondentName: "", currentStep: 0, isCompleted: false, pendingSync: false, answers: {}, finalNote: "" };
+let syncInFlight = false;
+let queuedSync = false;
+let debounceTimer = null;
+
+function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[m])); }
+function webhookReady() { return CONFIG.WEBHOOK_URL && !CONFIG.WEBHOOK_URL.includes("REPLACE_WITH"); }
+function setSaveUI(text, cls) {
+  document.getElementById("saveTxt").textContent = text;
+  document.getElementById("saveInd").className = "save-ind" + (cls ? " " + cls : "");
+}
+
+function emptyAnswers() {
+  const m = {};
+  QUESTIONS.forEach(q => { m[String(q.id)] = { selectedIds: [], selected: [], note: "" }; });
+  return m;
+}
+
+function saveLocal(pending) {
+  if (!state.sessionId) return;
+  if (typeof pending === "boolean") state.pendingSync = pending;
+  try { localStorage.setItem(CONFIG.STORAGE_PREFIX + state.sessionId, JSON.stringify(state)); } catch (e) {}
+}
+
+function buildPayload() {
+  return JSON.stringify({
+    token: CONFIG.SHARED_TOKEN,
+    questionnaire: CONFIG.QUESTIONNAIRE_KIND,
+    sessionId: state.sessionId,
+    respondentName: state.respondentName,
+    currentStep: state.currentStep,
+    isCompleted: state.isCompleted,
+    answers: state.answers,
+    finalNote: state.finalNote,
+    userAgent: navigator.userAgent
+  });
+}
+
+function flushSync(isUnload) {
+  clearTimeout(debounceTimer);
+  if (!state.sessionId) return Promise.resolve(false);
+  if (!webhookReady()) {
+    saveLocal(true);
+    setSaveUI("ഫോണിൽ സേവ് ചെയ്തു (WhatsApp വഴി അയയ്ക്കാം)", "pending");
+    return Promise.resolve(false);
+  }
+  const bodyStr = buildPayload();
+  if (isUnload) {
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon(CONFIG.WEBHOOK_URL, new Blob([bodyStr], { type: "text/plain;charset=UTF-8" }));
+      fetch(CONFIG.WEBHOOK_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: bodyStr });
+    } catch (e) {}
+    return Promise.resolve(false);
+  }
+  if (!navigator.onLine) {
+    saveLocal(true);
+    setSaveUI("ഓഫ്‌ലൈൻ (ഫോണിൽ സേവ് ചെയ്തു)", "pending");
+    return Promise.resolve(false);
+  }
+  if (syncInFlight) { queuedSync = true; return Promise.resolve(false); }
+  syncInFlight = true;
+  queuedSync = false;
+  setSaveUI("സെർവറിലേക്ക് സേവ് ചെയ്യുന്നു...", "syncing");
+  return fetch(CONFIG.WEBHOOK_URL, {
+    method: "POST", mode: "no-cors", keepalive: true,
+    headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: bodyStr
+  }).then(() => {
+    syncInFlight = false;
+    if (queuedSync) return flushSync(false);
+    saveLocal(false);
+    setSaveUI("സെർവറിൽ സേവ് ചെയ്തു ✓", "synced");
+    return true;
+  }).catch(() => {
+    syncInFlight = false;
+    saveLocal(true);
+    setSaveUI("ഫോണിൽ സേവ് ചെയ്തു (വീണ്ടും ശ്രമിക്കും)", "pending");
+    return false;
+  });
+}
+
+function scheduleSync() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => flushSync(false), 650);
+}
+
+async function verifySavedOnServer() {
+  const box = document.getElementById("verifyBox");
+  const txt = document.getElementById("verifyText");
+  const retry = document.getElementById("btnRetryVerify");
+  if (!webhookReady()) {
+    box.className = "verify-box warning";
+    txt.textContent = "⚠️ Google Sheet Webhook കണക്ട് ചെയ്തിട്ടില്ലാത്തതിനാൽ താഴെയുള്ള 'WhatsApp വഴി ഉത്തരങ്ങൾ അയയ്ക്കുക' ബട്ടൺ അമർത്തുക.";
+    retry.style.display = "none";
+    return;
+  }
+  box.className = "verify-box checking";
+  txt.textContent = "റൗണ്ട് 2 ഉത്തരങ്ങൾ Google Sheet-ൽ സേവ് ആയോ എന്ന് പരിശോധിക്കുന്നു...";
+  retry.style.display = "none";
+  await flushSync(false);
+  const waits = [1000, 1600, 2200];
+  for (let i = 0; i < waits.length; i++) {
+    await new Promise(r => setTimeout(r, waits[i]));
+    try {
+      const url = `${CONFIG.WEBHOOK_URL}?action=get&questionnaire=${encodeURIComponent(CONFIG.QUESTIONNAIRE_KIND)}&id=${encodeURIComponent(state.sessionId)}&token=${encodeURIComponent(CONFIG.SHARED_TOKEN)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && d.found && d.isCompleted) {
+          box.className = "verify-box verified";
+          txt.textContent = `✓ റൗണ്ട് 2 ഉത്തരങ്ങൾ സുരക്ഷിതമായി സേവ് ചെയ്ത് ഉറപ്പാക്കി (Ref: ${state.sessionId})`;
+          setSaveUI("സെർവറിൽ സേവ് ചെയ്തു ✓", "synced");
+          return;
+        }
+      }
+    } catch (e) {}
+  }
+  box.className = "verify-box warning";
+  txt.textContent = "⚠️ ഉത്തരങ്ങൾ ഫോണിൽ സേവ് ചെയ്തിട്ടുണ്ട്, പക്ഷെ സെർവർ സ്ഥിരീകരണം ലഭിച്ചില്ല. 'വീണ്ടും ശ്രമിക്കുക' അല്ലെങ്കിൽ WhatsApp വഴി അയയ്ക്കുക.";
+  retry.style.display = "inline-block";
+}
+
+function buildQuestionScreens() {
+  const main = document.getElementById("mainHost");
+  const doneEl = document.getElementById("screen-done");
+  QUESTIONS.forEach(q => {
+    const sec = document.createElement("div");
+    sec.className = "screen";
+    sec.id = "screen-" + q.id;
+    const statsHtml = (q.stats || []).map(s => `<span class="q-stat${s.alert ? " alert" : ""}">${esc(s.t)}</span>`).join("");
+    const checkSvg = q.multi
+      ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+      : `<svg width="10" height="10" viewBox="0 0 10 10" fill="#FFFFFF"><circle cx="5" cy="5" r="4"></circle></svg>`;
+    const tilesHtml = q.options.map(opt => `
+      <button type="button" class="tile ${q.multi ? "" : "is-single"} ${opt.isDiscuss ? "discuss-tile" : ""}" id="tile_${q.id}_${opt.id}" onclick="toggleOpt(${q.id}, '${opt.id}')">
+        <span class="t-icon">${opt.ic}</span>
+        <span class="t-body">
+          <span class="t-title">${esc(opt.title)}</span>
+          <span class="t-sub">${esc(opt.sub)}</span>
+          ${opt.badge ? `<span class="t-badge${opt.badgeGold ? " gold" : ""}">${esc(opt.badge)}</span>` : ""}
+        </span>
+        <span class="t-check">${checkSvg}</span>
+      </button>`).join("");
+    sec.innerHTML = `
+      <section class="card">
+        <div class="q-head-row">
+          <span class="q-num">ചോദ്യം ${q.id} / ${CONFIG.TOTAL_QUESTIONS}</span>
+          <span class="q-rule">${q.multi ? "അനുയോജ്യമായവയെല്ലാം തിരഞ്ഞെടുക്കാം" : "ഏതെങ്കിലും ഒന്ന് തിരഞ്ഞെടുക്കുക"}</span>
+        </div>
+        <h2 class="q-title">${esc(q.title)}</h2>
+        ${statsHtml ? `<div class="q-stats">${statsHtml}</div>` : ""}
+        <div class="q-ctx">${q.ctx}</div>
+        <div class="tiles-head">${esc(q.head)}</div>
+        <div class="tiles-grid">${tilesHtml}</div>
+        <div class="ot-head">
+          <label class="ot-label" for="ot-${q.id}">${esc(q.noteLabel || "കൃത്യമായ വിവരങ്ങൾ ഇവിടെ എഴുതാം")}</label>
+          <span class="ot-lang">മലയാളം / English</span>
+        </div>
+        <textarea class="ot" id="ot-${q.id}" rows="3" placeholder="${esc(q.ph)}" oninput="handleNote(${q.id}, this.value)"></textarea>
+      </section>`;
+    main.insertBefore(sec, doneEl);
+  });
+}
+
+function updateProfileUI(key) {
+  ["haris", "sulfi"].forEach(k => {
+    const btn = document.getElementById("profile_" + k);
+    if (!btn) return;
+    const on = k === key;
+    btn.classList.toggle("selected", on);
+    btn.querySelector(".t-check").innerHTML = on ? `<svg width="10" height="10" viewBox="0 0 10 10" fill="#FFFFFF"><circle cx="5" cy="5" r="4"></circle></svg>` : "";
+  });
+  const p = PROFILES[key];
+  document.getElementById("clientPill").textContent = p ? p.badgeText : "ഹാരിസിനായി · റൗണ്ട് 2";
+  document.getElementById("sessionTag").textContent = "Ref: " + (state.sessionId || "വ്യക്തിയെ തിരഞ്ഞെടുക്കുക");
+  document.getElementById("nameWrap").style.display = state.sessionId ? "block" : "none";
+  document.getElementById("nameIn").value = state.respondentName || "";
+}
+
+async function loadSession(sid, defaultName, profileKey) {
+  state = { sessionId: sid, profileKey: profileKey, respondentName: defaultName, currentStep: 0, isCompleted: false, pendingSync: false, answers: emptyAnswers(), finalNote: "" };
+  let restored = false;
+  try {
+    const raw = localStorage.getItem(CONFIG.STORAGE_PREFIX + sid);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed, sessionId: sid, profileKey: profileKey, respondentName: parsed.respondentName || defaultName, answers: { ...emptyAnswers(), ...(parsed.answers || {}) } };
+      restored = Object.values(state.answers).some(a => (a.selectedIds || []).length > 0 || (a.note || "").trim() !== "");
+    }
+  } catch (e) {}
+  updateProfileUI(profileKey);
+  if (restored) {
+    const b = document.getElementById("recoveryBanner");
+    b.classList.add("show");
+    setTimeout(() => b.classList.remove("show"), 4500);
+  }
+  if (webhookReady() && navigator.onLine) {
+    try {
+      const url = `${CONFIG.WEBHOOK_URL}?action=get&questionnaire=${encodeURIComponent(CONFIG.QUESTIONNAIRE_KIND)}&id=${encodeURIComponent(sid)}&token=${encodeURIComponent(CONFIG.SHARED_TOKEN)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && d.found && state.sessionId === sid) {
+          QUESTIONS.forEach(q => {
+            const k = String(q.id);
+            const loc = state.answers[k];
+            const hasLocal = loc && ((loc.selectedIds || []).length > 0 || (loc.note || "").trim() !== "");
+            const srv = (d.answers || {})[k];
+            if (!hasLocal && srv && ((srv.selectedIds || []).length > 0 || (srv.note || "").trim() !== "")) {
+              state.answers[k] = { selectedIds: srv.selectedIds || [], selected: srv.selected || [], note: srv.note || "" };
+            }
+          });
+          if (d.respondentName && !state.pendingSync) state.respondentName = d.respondentName;
+          if (d.finalNote && !state.finalNote) state.finalNote = d.finalNote;
+          if (d.isCompleted && !state.pendingSync) { state.isCompleted = true; state.currentStep = CONFIG.TOTAL_QUESTIONS + 1; }
+          saveLocal(false);
+          updateProfileUI(profileKey);
+          setSaveUI("സെർവറിൽ സേവ് ചെയ്തു ✓", "synced");
+        }
+      }
+    } catch (e) {}
+  }
+  goToStep(state.isCompleted ? CONFIG.TOTAL_QUESTIONS + 1 : state.currentStep, false);
+}
+
+function selectProfile(key) {
+  document.getElementById("pickWarning").classList.remove("show");
+  const p = PROFILES[key];
+  const url = new URL(window.location.href);
+  url.searchParams.set("id", p.sessionId);
+  window.history.replaceState({ step: 0 }, "", url.toString());
+  loadSession(p.sessionId, p.displayName, key);
+}
+
+function handleNameInput(v) { state.respondentName = v; saveLocal(true); scheduleSync(); }
+function handleFinalNote(v) { state.finalNote = v; saveLocal(true); scheduleSync(); }
+function handleNote(qId, v) { state.answers[String(qId)].note = v; saveLocal(true); scheduleSync(); }
+
+function toggleOpt(qId, optId) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  const ans = state.answers[String(qId)];
+  let ids = (ans.selectedIds || []).slice();
+  if (!q.multi) { ids = [optId]; }
+  else if (optId === "discuss") { ids = ids.includes("discuss") ? [] : ["discuss"]; }
+  else {
+    ids = ids.filter(id => id !== "discuss");
+    ids = ids.includes(optId) ? ids.filter(id => id !== optId) : [...ids, optId];
+  }
+  ans.selectedIds = ids;
+  ans.selected = q.options.filter(o => ids.includes(o.id)).map(o => o.title);
+  syncQDom(qId);
+  saveLocal(true);
+  flushSync(false);
+}
+
+function syncQDom(qId) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  const ans = state.answers[String(qId)] || { selectedIds: [], note: "" };
+  q.options.forEach(o => {
+    const el = document.getElementById(`tile_${qId}_${o.id}`);
+    if (el) el.classList.toggle("selected", (ans.selectedIds || []).includes(o.id));
+  });
+  const ta = document.getElementById("ot-" + qId);
+  if (ta) ta.value = ans.note || "";
+}
+
+function renderSummary() {
+  const list = document.getElementById("summaryList");
+  list.innerHTML = "";
+  const p = PROFILES[state.profileKey];
+  document.getElementById("doneTitle").textContent = `നന്ദി ${p ? p.shortName : ""}! റൗണ്ട് 2 ഉത്തരങ്ങൾ ലഭിച്ചു`;
+  document.getElementById("finalNoteIn").value = state.finalNote || "";
+  QUESTIONS.forEach(q => {
+    const ans = state.answers[String(q.id)] || { selected: [], note: "" };
+    const tags = (ans.selected || []).length
+      ? ans.selected.map(t => `<span class="s-tag">${esc(t)}</span>`).join("")
+      : `<span class="s-tag" style="color:var(--subtle);">തിരഞ്ഞെടുത്തിട്ടില്ല / ഒഴിവാക്കി</span>`;
+    const note = (ans.note || "").trim() ? `<div class="s-note">കുറിപ്പ്: ${esc(ans.note.trim())}</div>` : "";
+    const div = document.createElement("div");
+    div.className = "s-item";
+    div.innerHTML = `<div class="s-body"><div class="s-q">ചോദ്യം ${q.id} · ${esc(q.shortTitle)}</div><div class="s-qtitle">${esc(q.title)}</div><div class="s-tags">${tags}</div>${note}</div><button type="button" class="s-edit" onclick="goToStep(${q.id}, true)">തിരുത്തുക</button>`;
+    list.appendChild(div);
+  });
+}
+
+function goToStep(step, push) {
+  step = Math.max(0, Math.min(CONFIG.TOTAL_QUESTIONS + 1, step));
+  state.currentStep = step;
+  if (step > CONFIG.TOTAL_QUESTIONS) state.isCompleted = true;
+  saveLocal();
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById(step === 0 ? "screen-0" : step > CONFIG.TOTAL_QUESTIONS ? "screen-done" : "screen-" + step);
+  if (target) target.classList.add("active");
+  if (step >= 1 && step <= CONFIG.TOTAL_QUESTIONS) syncQDom(step);
+  if (step > CONFIG.TOTAL_QUESTIONS) { renderSummary(); verifySavedOnServer(); }
+  document.getElementById("progFill").style.width = (step === 0 ? 0 : Math.min(Math.round((step / CONFIG.TOTAL_QUESTIONS) * 100), 100)) + "%";
+  document.getElementById("progLabel").textContent = step === 0 ? "പ്രാരംഭ വിവരങ്ങൾ" : step > CONFIG.TOTAL_QUESTIONS ? "റൗണ്ട് 2 പൂർത്തിയായി — സംഗ്രഹം" : `ചോദ്യം ${step} / ${CONFIG.TOTAL_QUESTIONS}`;
+  document.getElementById("navBar").style.display = step > CONFIG.TOTAL_QUESTIONS ? "none" : "";
+  document.getElementById("btnBack").style.display = step > 0 ? "inline-flex" : "none";
+  document.getElementById("btnSkip").style.display = step > 0 ? "inline-flex" : "none";
+  document.getElementById("btnNext").textContent = step === 0 ? "ആരംഭിക്കുക →" : step === CONFIG.TOTAL_QUESTIONS ? "സമർപ്പിക്കുക ✓" : "അടുത്തത് →";
+  if (push) window.history.pushState({ step }, "", window.location.href);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function nextStep() {
+  if (state.currentStep === 0 && !state.sessionId) {
+    document.getElementById("pickWarning").classList.add("show");
+    return;
+  }
+  goToStep(state.currentStep + 1, true);
+  if (state.currentStep <= CONFIG.TOTAL_QUESTIONS) flushSync(false);
+}
+function prevStep() { flushSync(false); goToStep(state.currentStep - 1, true); }
+function skipStep() { nextStep(); }
+
+function shareWhatsApp() {
+  const lines = ["*CARBON ELECTRICAL — റൗണ്ട് 2 ഓപ്പറേഷൻസ് ഉത്തരങ്ങൾ*", `പേര്: ${state.respondentName || "Carbon Electrical"}`, `സെഷൻ ID: ${state.sessionId}`, ""];
+  QUESTIONS.forEach(q => {
+    const ans = state.answers[String(q.id)] || { selected: [], note: "" };
+    lines.push(`*${q.id}. ${q.shortTitle}*`);
+    lines.push(`തിരഞ്ഞെടുപ്പ്: ${(ans.selected || []).length ? ans.selected.join("; ") : "(ഒഴിവാക്കി)"}`);
+    if ((ans.note || "").trim()) lines.push(`കുറിപ്പ്: ${ans.note.trim()}`);
+    lines.push("");
+  });
+  if ((state.finalNote || "").trim()) lines.push(`*പ്രത്യേക നിർദ്ദേശം:* ${state.finalNote.trim()}`);
+  window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  buildQuestionScreens();
+  if (!webhookReady()) document.getElementById("configWarningBanner").style.display = "block";
+  if (!navigator.onLine) document.getElementById("offlineBanner").style.display = "block";
+  window.addEventListener("online", () => { document.getElementById("offlineBanner").style.display = "none"; if (state.pendingSync) flushSync(false); });
+  window.addEventListener("offline", () => { document.getElementById("offlineBanner").style.display = "block"; });
+  window.addEventListener("popstate", e => { if (e.state && typeof e.state.step === "number") goToStep(e.state.step, false); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSync(true); });
+  window.addEventListener("pagehide", () => flushSync(true));
+
+  const params = new URLSearchParams(window.location.search);
+  const rawId = (params.get("id") || "").trim();
+  const person = (params.get("person") || "").trim().toLowerCase();
+  if (rawId) {
+    const key = rawId.toLowerCase().includes("sulfi") ? "sulfi" : rawId.toLowerCase().includes("haris") ? "haris" : null;
+    loadSession(rawId, key ? PROFILES[key].displayName : "Carbon Electrical", key);
+  } else if (person === "sulfi") {
+    selectProfile("sulfi");
+  } else {
+    selectProfile("haris");
+  }
+});
+</script>
+</body>
+</html>
